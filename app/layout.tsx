@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import { Nunito, Open_Sans } from "next/font/google";
 import "./globals.css";
-import { siteConfig, activeSocialLinks } from "@/lib/configuration/site";
+import { siteConfig, activeSocialLinks, activeFreelanceLinks } from "@/lib/configuration/site";
 import { Header } from "@/components/navigation/Header";
 import { Footer } from "@/components/footer/Footer";
 import { Chatbot } from "@/components/chatbot/Chatbot";
@@ -68,7 +68,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     description: siteConfig.description,
     founder: { "@type": "Person", name: siteConfig.founder },
   };
-  const sameAs = activeSocialLinks().map((s) => s.href);
+  const sameAs = [...activeSocialLinks(), ...activeFreelanceLinks()].map((s) => s.href);
   if (sameAs.length) org.sameAs = sameAs;
   if (siteConfig.contact.email) org.email = siteConfig.contact.email;
 

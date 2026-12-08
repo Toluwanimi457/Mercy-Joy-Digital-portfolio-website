@@ -49,6 +49,12 @@ const svc = (slug: string) => services.find((s) => s.slug === slug)!;
 
 const rules: Rule[] = [
   {
+    match: /\b(portfolio|your work|examples?|projects?|case stud)/i,
+    reply:
+      "You can see live websites from our portfolio, including AR Homes, Alfred Health and Rush University System for Health, on the Portfolio page.",
+    link: { label: "View the portfolio", href: "/portfolio" },
+  },
+  {
     match: /\b(website|web ?site|web design|landing|redesign|wordpress|shopify|e-?commerce|online store)\b/i,
     reply: `${svc("website-design-development").description} We build business, corporate and e-commerce sites, landing pages and redesigns, and can look after maintenance too.`,
     link: { label: "Website Design & Development", href: "/services/website-design-development" },

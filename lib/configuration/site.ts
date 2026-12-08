@@ -42,21 +42,47 @@ export const siteConfig = {
     monogram: { src: "/logos/logo-monogram.png", width: 520, height: 435 },
   },
 
-  /** CONTACT — leave empty until confirmed. */
+  /**
+   * CONTACT — leave anything empty until confirmed; empty items are hidden.
+   * Phone numbers: international format with +, e.g. "+234 706 000 0000".
+   */
   contact: {
     email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
-    /** International format, digits only, e.g. "447700900000". */
+    /** Main WhatsApp number used by the floating button: digits only, e.g. "2347060000000". */
     whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "",
     whatsappMessage: "Hello Mercy Joy Digital, I'd like to discuss a project.",
+    /** Numbers listed on the Contact page. `call` adds a tel: link, `whatsapp` a WhatsApp link. */
+    phones: [
+      // { label: "Nigeria", number: "+234 ...", call: true, whatsapp: true },
+      // { label: "UK", number: "+44 ...", call: false, whatsapp: true },
+    ] as { label: string; number: string; call: boolean; whatsapp: boolean }[],
+    /** Optional external enquiry form (e.g. Google Forms). */
+    googleFormUrl: process.env.NEXT_PUBLIC_GOOGLE_FORM_URL || "",
+    /** Optional booking link (Calendly, Google Calendar booking page, etc.). */
+    bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL || "",
+    /** Typical reply time, e.g. "within 24 hours". Leave "" if you'd rather not commit to one. */
+    responseTime: "",
   },
 
-  social: [
-    { label: "Instagram", href: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM || "" },
-    { label: "LinkedIn", href: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || "" },
-    { label: "Facebook", href: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK || "" },
-    { label: "X", href: process.env.NEXT_PUBLIC_SOCIAL_X || "" },
+  /** Freelance marketplaces — shown as "Hire Mercy Joy on …". Empty links are hidden. */
+  freelance: [
     { label: "Fiverr", href: process.env.NEXT_PUBLIC_SOCIAL_FIVERR || "" },
     { label: "Upwork", href: process.env.NEXT_PUBLIC_SOCIAL_UPWORK || "" },
+    { label: "Contra", href: process.env.NEXT_PUBLIC_SOCIAL_CONTRA || "" },
+    { label: "Legiit", href: process.env.NEXT_PUBLIC_SOCIAL_LEGIIT || "" },
+    { label: "Kwork", href: process.env.NEXT_PUBLIC_SOCIAL_KWORK || "" },
+    { label: "Twine", href: process.env.NEXT_PUBLIC_SOCIAL_TWINE || "" },
+  ],
+
+  /** Social profiles — shown as "Connect on …". Empty links are hidden. */
+  social: [
+    { label: "LinkedIn", href: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || "" },
+    { label: "Instagram", href: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM || "" },
+    { label: "Facebook", href: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK || "" },
+    { label: "X", href: process.env.NEXT_PUBLIC_SOCIAL_X || "" },
+    { label: "TikTok", href: process.env.NEXT_PUBLIC_SOCIAL_TIKTOK || "" },
+    { label: "YouTube", href: process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE || "" },
+    { label: "GitHub", href: process.env.NEXT_PUBLIC_SOCIAL_GITHUB || "" },
   ],
 
   nav: [
@@ -126,7 +152,9 @@ export const siteConfig = {
       "I need Google Business Profile optimization.",
       "I'm interested in AI automation.",
       "I need stock images or videos.",
-      "I have a general enquiry.",
+      "I need a website redesign.",
+      "Show me your portfolio.",
+      "I'd like to speak with a person.",
     ],
     privacyNotice:
       "Messages are processed to answer your question and are not stored after you close this chat. Please don't share sensitive personal information.",
@@ -143,6 +171,16 @@ export function whatsappLink(): string | null {
 
 export function activeSocialLinks() {
   return siteConfig.social.filter((s) => s.href);
+}
+
+export function activeFreelanceLinks() {
+  return siteConfig.freelance.filter((s) => s.href);
+}
+
+/** WhatsApp link for any phone number in international format. */
+export function whatsappFor(number: string) {
+  const n = number.replace(/\D/g, "");
+  return n ? `https://wa.me/${n}?text=${encodeURIComponent(siteConfig.contact.whatsappMessage)}` : null;
 }
 
 /* ──────────────────────────────────────────────────────────────

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Mail, MessageCircle } from "lucide-react";
-import { activeSocialLinks, siteConfig, whatsappLink } from "@/lib/configuration/site";
+import { activeFreelanceLinks, activeSocialLinks, siteConfig, whatsappLink } from "@/lib/configuration/site";
 import { services } from "@/lib/configuration/services";
 import { Logo } from "@/components/shared/Logo";
 import { FooterEnquiryForm } from "@/components/forms/FooterEnquiryForm";
@@ -10,7 +10,7 @@ import { CookieSettingsLink } from "@/components/shared/CookieNotice";
 export function Footer() {
   const wa = whatsappLink();
   const email = siteConfig.contact.email;
-  const socials = activeSocialLinks();
+  const socials = [...activeFreelanceLinks(), ...activeSocialLinks()];
   const hasDirectContact = Boolean(email || wa || socials.length);
   const year = new Date().getFullYear();
 
