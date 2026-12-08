@@ -55,7 +55,7 @@ public/logos/           official logo (header, full, monogram) — transparent P
 
 ## Getting started
 
-Requires Node.js 18.18 or newer (20+ recommended).
+Requires Node.js 22.
 
 ```bash
 npm install
@@ -124,6 +124,10 @@ git push -u origin main
 ```
 
 If the repository already has a README or other commits, run `git pull origin main --allow-unrelated-histories` before pushing (or use `git push -u origin main --force` if you are happy to replace its contents).
+
+## Live site
+
+Production: **https://mercy-joy-digital.vercel.app** (Vercel project `mercy-joy-digital`, linked to this repo — every push to `main` deploys automatically).
 
 ## Deploying to Vercel
 
