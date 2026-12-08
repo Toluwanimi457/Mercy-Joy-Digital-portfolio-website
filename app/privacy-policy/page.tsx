@@ -52,6 +52,11 @@ export default function PrivacyPolicyPage() {
           <strong>Chat messages</strong> — the text you type into the website chat assistant.
         </li>
         <li>
+          <strong>Reviews</strong> — if you leave a review, your name, optional company and role, rating and review
+          text (published only with your consent and after approval), and your email address (never published, used
+          only to confirm the review is genuine).
+        </li>
+        <li>
           <strong>Technical information</strong> — such as IP address, browser type and device information, which
           our hosting provider processes automatically to deliver the website securely and to prevent abuse.
         </li>

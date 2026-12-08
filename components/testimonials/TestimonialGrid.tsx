@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Quote } from "lucide-react";
+import { Quote, Star } from "lucide-react";
 import type { Testimonial } from "@/lib/configuration/site";
 import { Reveal } from "@/components/shared/Reveal";
 
@@ -85,6 +85,9 @@ function Attribution({ t, dark = false, areExample }: { t: Testimonial; dark?: b
   }
   return (
     <div className="flex items-center gap-3">
+      {t.rating ? (
+        <span className="sr-only">{`Rated ${t.rating} out of 5`}</span>
+      ) : null}
       {t.photo && (
         <Image
           src={t.photo}
@@ -95,6 +98,13 @@ function Attribution({ t, dark = false, areExample }: { t: Testimonial; dark?: b
         />
       )}
       <div>
+        {t.rating ? (
+          <span className="mb-1 flex gap-0.5" aria-hidden="true">
+            {[1, 2, 3, 4, 5].map((n) => (
+              <Star key={n} className={`h-3.5 w-3.5 ${n <= t.rating! ? "fill-[#ffc54d] text-[#ffc54d]" : "text-white/20"}`} />
+            ))}
+          </span>
+        ) : null}
         {t.clientName && <p className={`font-semibold ${dark ? "text-white" : "text-charcoal"}`}>{t.clientName}</p>}
         {(t.role || t.company) && (
           <p className={`text-sm ${dark ? "text-white/65" : "text-charcoal/60"}`}>{[t.role, t.company].filter(Boolean).join(", ")}</p>

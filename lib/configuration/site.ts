@@ -202,10 +202,13 @@ export type Testimonial = {
   role?: string;
   projectCategory: string;
   photo?: string; // approved photo path, e.g. /images/testimonials/name.jpg
+  rating?: number; // 1–5, from the client's own review
 };
 
 export const testimonials: Testimonial[] = [
-  // Add real, approved testimonials here. Example shape:
+  // Add real, approved testimonials here — e.g. reviews received through the
+  // "Leave a review" form on /testimonials (they arrive by email for approval).
+  // Example shape:
   // {
   //   heading: "Clean, modern and easy to navigate.",
   //   quote: "…",
