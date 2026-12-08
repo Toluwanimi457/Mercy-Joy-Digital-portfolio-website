@@ -31,8 +31,10 @@ export const siteConfig = {
    * - header:   logo without the tagline line, for the navigation bar
    * - full:     complete logo with tagline, for the footer
    * - monogram: MJ mark only, for small screens (favicon is app/icon.png)
-   * The logo is burgundy, so it is always placed on light (ivory) backgrounds.
-   * Never place a white box behind it.
+   * These files are the dark-theme version of the official logo (burgundy
+   * lettering rendered in white; rose-gold J, gold swoosh and star unchanged).
+   * The original colour versions are kept as logo-*-on-light.png.
+   * Never place a box behind the logo.
    */
   logo: {
     header: { src: "/logos/logo-header.png", width: 1100, height: 340 },

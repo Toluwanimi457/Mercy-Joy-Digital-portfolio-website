@@ -98,7 +98,7 @@ export function StockCatalogue() {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={a.preview} alt={a.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 ease-expo group-hover:scale-105" />
                   )}
-                  <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-xs text-charcoal">
+                  <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-base/85 px-2.5 py-1 text-xs text-charcoal">
                     {a.type === "video" ? <Video className="h-3.5 w-3.5" /> : <ImageIcon className="h-3.5 w-3.5" />}
                     {a.type === "video" ? "Video" : "Image"}
                   </span>
@@ -136,7 +136,7 @@ export function StockCatalogue() {
               .filter((i) => industry === "All" || i === industry)
               .filter((i) => !q.trim() || i.toLowerCase().includes(q.trim().toLowerCase()))
               .map((i) => (
-                <li key={i} className="bg-white">
+                <li key={i} className="bg-base">
                   <Link href={requestHref({ collection: i })} className="group flex h-full min-h-[150px] flex-col justify-between p-6 transition-colors duration-300 hover:bg-burgundy">
                     <span className="font-serif text-[1.55rem] leading-tight text-charcoal transition-colors group-hover:text-white">{i}</span>
                     <span className="mt-6 text-sm font-medium text-burgundy transition-colors group-hover:text-gold">

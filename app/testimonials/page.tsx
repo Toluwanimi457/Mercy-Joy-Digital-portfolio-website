@@ -16,7 +16,7 @@ export default function TestimonialsPage() {
   return (
     <>
       <PageHero title="Words that reflect our work." intro="Thoughtful digital solutions. Meaningful client experiences." />
-      <section className="bg-white pb-28 pt-4 md:pb-36">
+      <section className="bg-base pb-28 pt-4 md:pb-36">
         <div className="container">
           {areExamples && <ExampleNotice className="mb-12" />}
           <TestimonialGrid items={items} areExamples={areExamples} />

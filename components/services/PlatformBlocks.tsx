@@ -2,10 +2,10 @@ import Link from "next/link";
 import type { Platform } from "@/lib/configuration/service-content";
 
 const tones: Record<Platform["tone"], { wrap: string; role: string; body: string; point: string; mark: string; btn: string }> = {
-  plum: { wrap: "bg-burgundy text-white", role: "text-gold", body: "text-white/75", point: "border-white/15 text-white/85", mark: "text-white/10", btn: "btn-light" },
-  ink: { wrap: "bg-charcoal text-white", role: "text-gold", body: "text-white/70", point: "border-white/15 text-white/85", mark: "text-white/[0.07]", btn: "btn-light" },
+  plum: { wrap: "bg-band text-white", role: "text-gold", body: "text-white/75", point: "border-white/15 text-white/85", mark: "text-white/10", btn: "btn-light" },
+  ink: { wrap: "bg-ink text-white", role: "text-gold", body: "text-white/70", point: "border-white/15 text-white/85", mark: "text-white/[0.07]", btn: "btn-light" },
   ivory: { wrap: "bg-ivory text-charcoal", role: "text-burgundy", body: "text-charcoal/70", point: "border-charcoal/12 text-charcoal/80", mark: "text-burgundy/[0.07]", btn: "btn-primary" },
-  white: { wrap: "bg-white text-charcoal border-y border-line", role: "text-burgundy", body: "text-charcoal/70", point: "border-charcoal/12 text-charcoal/80", mark: "text-burgundy/[0.06]", btn: "btn-primary" },
+  white: { wrap: "bg-base text-charcoal border-y border-line", role: "text-burgundy", body: "text-charcoal/70", point: "border-charcoal/12 text-charcoal/80", mark: "text-burgundy/[0.06]", btn: "btn-primary" },
   rose: { wrap: "bg-rose-light text-charcoal", role: "text-burgundy", body: "text-charcoal/70", point: "border-charcoal/12 text-charcoal/80", mark: "text-burgundy/[0.08]", btn: "btn-primary" },
 };
 

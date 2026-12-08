@@ -32,7 +32,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <>
-      <section className="bg-white pt-[120px] md:pt-[150px]">
+      <section className="bg-base pt-[120px] md:pt-[150px]">
         <div className="container">
           <nav aria-label="Breadcrumb" className="text-sm text-charcoal/55">
             <Link href="/portfolio" className="link-line pb-0.5 hover:text-burgundy">
@@ -87,7 +87,7 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="bg-white py-24 md:py-32">
+      <section className="bg-base py-24 md:py-32">
         <div className="container grid gap-14 lg:grid-cols-12">
           <p className="font-serif text-[1.9rem] leading-[1.3] text-charcoal md:text-[2.4rem] lg:col-span-7">{p.about}</p>
           <div className="lg:col-span-4 lg:col-start-9">

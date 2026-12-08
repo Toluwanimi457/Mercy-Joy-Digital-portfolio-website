@@ -45,7 +45,7 @@ export function FooterEnquiryForm() {
 
   if (status === "success") {
     return (
-      <div role="status" className="flex items-start gap-3 bg-white/70 p-6">
+      <div role="status" className="flex items-start gap-3 bg-ivory p-6">
         <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-burgundy" />
         <div>
           <p className="font-serif text-xl text-burgundy">Thank you — your enquiry has been sent.</p>

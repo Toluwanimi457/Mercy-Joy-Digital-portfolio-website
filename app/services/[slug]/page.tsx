@@ -78,7 +78,7 @@ export default async function ServiceDetailPage({ params }: Props) {
       />
 
       {/* Header */}
-      <section className="bg-white pt-[120px] md:pt-[150px]">
+      <section className="bg-base pt-[120px] md:pt-[150px]">
         <div className="container">
           <nav aria-label="Breadcrumb" className="text-sm text-charcoal/55">
             <Link href="/services" className="link-line pb-0.5 hover:text-burgundy">
@@ -119,7 +119,7 @@ export default async function ServiceDetailPage({ params }: Props) {
       </section>
 
       {/* Intro + benefits */}
-      <section className="bg-white py-24 md:py-36">
+      <section className="bg-base py-24 md:py-36">
         <div className="container grid gap-14 lg:grid-cols-12">
           <p className="font-serif text-[1.9rem] leading-[1.3] text-charcoal md:text-[2.5rem] lg:col-span-7">{s.intro}</p>
           <ul className="space-y-5 border-l border-gold pl-8 lg:col-span-4 lg:col-start-9">
@@ -133,7 +133,7 @@ export default async function ServiceDetailPage({ params }: Props) {
       </section>
 
       {/* Service-specific detail */}
-      <section className="bg-white pb-24 md:pb-32">
+      <section className="bg-base pb-24 md:pb-32">
         <div className="container">
           <div className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
             <h2 className="text-display-md text-charcoal lg:col-span-6">{c.sectionsHeading}</h2>
@@ -145,7 +145,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
       {s.slug === "website-design-development" && (
         <>
-          <section className="border-t border-line bg-white py-20 md:py-28">
+          <section className="border-t border-line bg-base py-20 md:py-28">
             <div className="container grid gap-8 lg:grid-cols-12 lg:items-end">
               <h2 className="text-display-lg text-charcoal lg:col-span-6">Platforms and tools we work with</h2>
               <div className="lg:col-span-6">
@@ -171,7 +171,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             </div>
           </section>
           <PlatformBlocks platforms={platforms} />
-          <section id="platform-more" className="scroll-mt-24 bg-white py-20 md:py-28">
+          <section id="platform-more" className="scroll-mt-24 bg-base py-20 md:py-28">
             <div className="container grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-5">
                 <p className="text-sm font-medium text-burgundy">Additional technologies</p>
@@ -194,7 +194,7 @@ export default async function ServiceDetailPage({ params }: Props) {
       )}
 
       {s.slug === "ai-integration-automation" && (
-        <section className="bg-burgundy py-24 text-white md:py-32">
+        <section className="bg-band py-24 text-white md:py-32">
           <div className="container">
             <div className="mb-14 grid gap-6 lg:grid-cols-12 lg:items-end">
               <h2 className="text-display-lg text-white lg:col-span-6">CRM + CMS integration</h2>
@@ -222,12 +222,12 @@ export default async function ServiceDetailPage({ params }: Props) {
               <StockCatalogue />
             </div>
           </section>
-          <section className="bg-white py-24 md:py-32">
+          <section className="bg-base py-24 md:py-32">
             <div className="container grid gap-12 lg:grid-cols-12">
               <h2 className="text-display-md text-charcoal lg:col-span-4">Licensing, explained plainly</h2>
               <ul className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:col-span-8">
                 {licensingInfo.map((l) => (
-                  <li key={l.t} className="bg-white p-8">
+                  <li key={l.t} className="bg-base p-8">
                     <h3 className="font-serif text-[1.6rem] text-charcoal">{l.t}</h3>
                     <p className="mt-2 text-charcoal/65">{l.d}</p>
                   </li>
@@ -239,7 +239,7 @@ export default async function ServiceDetailPage({ params }: Props) {
       )}
 
       {/* Approach */}
-      <section className="bg-white py-24 md:py-32">
+      <section className="bg-base py-24 md:py-32">
         <div className="container grid items-center gap-14 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <h2 className="max-w-2xl text-display-md text-charcoal">How we approach it</h2>
@@ -260,7 +260,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
       {/* Tools */}
       {c.tools && (
-        <section className="border-t border-line bg-white py-20">
+        <section className="border-t border-line bg-base py-20">
           <div className="container grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-4">
               <h2 className="font-serif text-[2.2rem] leading-tight text-charcoal">{c.tools.heading}</h2>
@@ -278,7 +278,7 @@ export default async function ServiceDetailPage({ params }: Props) {
       )}
 
       {/* Process */}
-      <section className="bg-charcoal py-24 text-white md:py-32">
+      <section className="bg-ink py-24 text-white md:py-32">
         <div className="container">
           <h2 className="text-display-md text-white">{c.processHeading}</h2>
           <ol className={`mt-14 grid gap-10 sm:grid-cols-2 ${c.process.length === 6 ? "lg:grid-cols-6" : c.process.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-5"}`}>
@@ -295,7 +295,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
       {/* FAQ */}
       {qs.length > 0 && (
-        <section className="bg-white py-24 md:py-36">
+        <section className="bg-base py-24 md:py-36">
           <div className="container grid gap-12 lg:grid-cols-12">
             <h2 className="text-display-md text-charcoal lg:col-span-4">Common questions</h2>
             <div className="lg:col-span-8">
@@ -306,7 +306,7 @@ export default async function ServiceDetailPage({ params }: Props) {
       )}
 
       {/* Other services */}
-      <section className="border-t border-line bg-white py-20">
+      <section className="border-t border-line bg-base py-20">
         <div className="container">
           <h2 className="text-sm font-medium text-charcoal/60">Other services</h2>
           <ul className="mt-6 grid gap-x-10 md:grid-cols-2">

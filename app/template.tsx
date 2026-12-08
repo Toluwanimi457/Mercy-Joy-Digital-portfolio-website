@@ -6,7 +6,7 @@ export default function Template({ children }: { children: ReactNode }) {
     <>
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[60] origin-top animate-curtain bg-burgundy motion-reduce:hidden"
+        className="pointer-events-none fixed inset-0 z-[60] origin-top animate-curtain bg-ink motion-reduce:hidden"
       />
       {children}
     </>

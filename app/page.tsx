@@ -44,7 +44,7 @@ export default function HomePage() {
       </div>
 
       {/* Who it's for */}
-      <section className="bg-white py-28 md:py-40">
+      <section className="bg-base py-28 md:py-40">
         <div className="container grid gap-10 lg:grid-cols-12">
           <p className="kicker lg:col-span-3 lg:pt-4">Who we work with</p>
           <ScrollText
@@ -55,7 +55,7 @@ export default function HomePage() {
       </section>
 
       {/* Services */}
-      <section id="services" className="bg-white pb-28 md:pb-40" aria-labelledby="services-heading">
+      <section id="services" className="bg-base pb-28 md:pb-40" aria-labelledby="services-heading">
         <div className="container">
           <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <h2 id="services-heading" className="max-w-2xl text-display-lg text-charcoal">
@@ -88,7 +88,7 @@ export default function HomePage() {
       </section>
 
       {/* Why choose us */}
-      <section className="bg-white py-28 md:py-40" aria-labelledby="why-heading">
+      <section className="bg-base py-28 md:py-40" aria-labelledby="why-heading">
         <div className="container grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
@@ -120,7 +120,7 @@ export default function HomePage() {
       </section>
 
       {/* Process */}
-      <section className="bg-burgundy py-28 text-white md:py-40" aria-labelledby="process-heading">
+      <section className="bg-band py-28 text-white md:py-40" aria-labelledby="process-heading">
         <div className="container grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
@@ -139,7 +139,7 @@ export default function HomePage() {
       </section>
 
       {/* Ways to work together */}
-      <section className="bg-white py-28 md:py-40" aria-labelledby="pricing-heading">
+      <section className="bg-base py-28 md:py-40" aria-labelledby="pricing-heading">
         <div className="container">
           <div className="grid gap-8 lg:grid-cols-12">
             <h2 id="pricing-heading" className="text-display-lg text-charcoal lg:col-span-6">
@@ -180,7 +180,7 @@ export default function HomePage() {
       </section>
 
       {/* Testimonials */}
-      <section className="bg-white py-28 md:py-36" aria-labelledby="testimonials-heading">
+      <section className="bg-base py-28 md:py-36" aria-labelledby="testimonials-heading">
         <div className="container">
           <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <h2 id="testimonials-heading" className="max-w-3xl text-display-lg text-charcoal">
@@ -213,7 +213,7 @@ export default function HomePage() {
       </section>
 
       {/* Final CTA */}
-      <section className="bg-burgundy py-28 text-white md:py-40">
+      <section className="bg-band py-28 text-white md:py-40">
         <div className="container text-center">
           <h2 className="mx-auto max-w-5xl text-display-xl text-white">Tell us what you&apos;re building.</h2>
           <p className="mx-auto mt-8 max-w-xl text-lede text-white/70">

@@ -23,7 +23,7 @@ export default function FaqPage() {
         }}
       />
       <PageHero title="Questions? We've got answers." intro="Search or browse by topic. If your question isn't here, send it to us and we'll answer it personally." />
-      <section className="bg-white pb-28 pt-4 md:pb-36">
+      <section className="bg-base pb-28 pt-4 md:pb-36">
         <div className="container">
           <FaqExplorer faqs={faqs} />
         </div>

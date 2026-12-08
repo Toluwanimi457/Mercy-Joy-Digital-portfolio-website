@@ -18,7 +18,7 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="bg-white pt-[120px] md:pt-[150px]">
+    <section className="bg-base pt-[120px] md:pt-[150px]">
       <div className="container">
         {label && <p className="kicker mb-6 animate-fade-up">{label}</p>}
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">

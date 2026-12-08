@@ -35,7 +35,7 @@ export default function AboutPage() {
       />
 
       {/* Story */}
-      <section className="bg-white py-28 md:py-40">
+      <section className="bg-base py-28 md:py-40">
         <div className="container grid gap-10 lg:grid-cols-12">
           <p className="kicker lg:col-span-3 lg:pt-4">Our story</p>
           <div className="lg:col-span-9">
@@ -59,7 +59,7 @@ export default function AboutPage() {
 
       {/* Mission & vision */}
       <section className="grid md:grid-cols-2">
-        <div className="bg-burgundy px-6 py-20 text-white md:px-14 md:py-28 lg:px-20">
+        <div className="bg-band px-6 py-20 text-white md:px-14 md:py-28 lg:px-20">
           <h2 className="font-sans text-sm font-medium text-gold">Our mission</h2>
           <p className="mt-6 font-serif text-[2rem] leading-snug md:text-[2.5rem]">
             To help businesses make better use of digital technology through professional, practical and thoughtfully
@@ -76,7 +76,7 @@ export default function AboutPage() {
       </section>
 
       {/* Founder */}
-      <section className="bg-white py-28 md:py-40">
+      <section className="bg-base py-28 md:py-40">
         <div className="container">
           <FounderNote />
         </div>
@@ -105,7 +105,7 @@ export default function AboutPage() {
       </section>
 
       {/* Approach */}
-      <section className="bg-white py-28 md:py-40" aria-labelledby="approach-heading">
+      <section className="bg-base py-28 md:py-40" aria-labelledby="approach-heading">
         <div className="container grid items-center gap-14 lg:grid-cols-12">
           <Reveal mask className="relative aspect-[4/5] overflow-hidden lg:col-span-5">
             <Photo photo={photos.aboutApproach} sizes="(min-width: 1024px) 40vw, 100vw" />

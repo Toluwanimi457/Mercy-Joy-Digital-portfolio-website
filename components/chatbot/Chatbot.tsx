@@ -101,7 +101,7 @@ export function Chatbot() {
         aria-expanded={open}
         aria-controls="mjd-chat"
         aria-label={open ? "Close chat" : `Chat with ${name}`}
-        className="group fixed bottom-6 right-6 z-50 inline-flex h-16 w-16 items-center justify-center rounded-full bg-burgundy text-ivory shadow-mockup ring-1 ring-gold/40 transition-transform duration-300 hover:-translate-y-1"
+        className="group fixed bottom-6 right-6 z-50 inline-flex h-16 w-16 items-center justify-center rounded-full bg-burgundy text-white shadow-mockup ring-1 ring-gold/40 transition-transform duration-300 hover:-translate-y-1"
       >
         <span className="absolute inset-0 rounded-full border border-gold/50 opacity-0 transition-all duration-500 group-hover:scale-110 group-hover:opacity-100" />
         {open ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
@@ -114,11 +114,11 @@ export function Chatbot() {
         aria-label={`${name} chat assistant`}
         className={`fixed inset-x-3 bottom-24 z-50 ${open ? "flex" : "hidden"} max-h-[min(640px,calc(100dvh-7.5rem))] flex-col overflow-hidden rounded-2xl bg-ivory shadow-mockup ring-1 ring-burgundy/10 animate-fade-up sm:inset-x-auto sm:right-6 sm:w-[390px]`}
       >
-        <header className="grain relative bg-burgundy px-5 pb-4 pt-5 text-ivory">
+        <header className="relative bg-band px-5 pb-4 pt-5 text-white">
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="font-serif text-xl leading-tight">{name}</p>
-              <p className="mt-1 flex items-center gap-2 text-xs text-ivory/70">
+              <p className="mt-1 flex items-center gap-2 text-xs text-white/70">
                 <span className={`h-1.5 w-1.5 rounded-full ${mode === "live" ? "bg-emerald-400" : "bg-gold"}`} />
                 {mode === "live" ? "AI assistant" : mode === "demo" ? "Demo mode — scripted answers" : "Connecting…"}
               </p>
@@ -127,13 +127,13 @@ export function Chatbot() {
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close chat"
-              className="rounded-full p-1.5 text-ivory/70 hover:bg-white/10 hover:text-ivory"
+              className="rounded-full p-1.5 text-white/70 hover:bg-white/10 hover:text-white"
             >
               <X className="h-5 w-5" />
             </button>
           </div>
           {mode === "demo" && (
-            <p className="mt-3 rounded-md bg-white/10 px-3 py-2 text-[11px] leading-snug text-ivory/80">
+            <p className="mt-3 rounded-md bg-white/10 px-3 py-2 text-[11px] leading-snug text-white/80">
               The AI assistant isn&apos;t connected yet. You&apos;re seeing pre-written answers about our services.
             </p>
           )}
@@ -145,10 +145,10 @@ export function Chatbot() {
               <div
                 className={`max-w-[85%] whitespace-pre-line rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
                   m.role === "user"
-                    ? "rounded-br-sm bg-burgundy text-ivory"
+                    ? "rounded-br-sm bg-burgundy text-white"
                     : m.error
                       ? "rounded-bl-sm border border-red-200 bg-red-50 text-red-800"
-                      : "rounded-bl-sm bg-white text-charcoal shadow-sm"
+                      : "rounded-bl-sm bg-base text-charcoal shadow-sm"
                 }`}
               >
                 {m.content}
@@ -172,7 +172,7 @@ export function Chatbot() {
                   key={s}
                   type="button"
                   onClick={() => void send(s)}
-                  className="rounded-full border border-burgundy/20 bg-white px-3 py-1.5 text-left text-xs text-burgundy transition-colors hover:border-burgundy hover:bg-burgundy hover:text-ivory"
+                  className="rounded-full border border-burgundy/20 bg-base px-3 py-1.5 text-left text-xs text-burgundy transition-colors hover:border-burgundy hover:bg-burgundy hover:text-white"
                 >
                   {s}
                 </button>
@@ -197,7 +197,7 @@ export function Chatbot() {
           )}
         </div>
 
-        <div className="border-t border-burgundy/10 bg-white/60 px-4 pb-3 pt-3">
+        <div className="border-t border-burgundy/10 bg-ivory px-4 pb-3 pt-3">
           <div className="mb-2 flex flex-wrap gap-2 text-[11px]">
             {!showLead && (
               <button
@@ -244,13 +244,13 @@ export function Chatbot() {
                 }
               }}
               placeholder="Ask about our services…"
-              className="max-h-28 min-h-[44px] flex-1 resize-none rounded-xl border border-burgundy/15 bg-white px-3 py-2.5 text-sm focus:border-burgundy focus:outline-none"
+              className="max-h-28 min-h-[44px] flex-1 resize-none rounded-xl border border-burgundy/15 bg-base px-3 py-2.5 text-sm focus:border-burgundy focus:outline-none"
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
               aria-label="Send message"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-burgundy text-ivory transition-opacity disabled:opacity-40"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-burgundy text-white transition-opacity disabled:opacity-40"
             >
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
             </button>

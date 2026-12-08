@@ -51,11 +51,11 @@ export function ChatLeadForm({ onDone, onCancel }: { onDone: (msg: string) => vo
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-2.5 rounded-xl border border-burgundy/15 bg-white p-4 text-sm" noValidate>
+    <form onSubmit={onSubmit} className="space-y-2.5 rounded-xl border border-burgundy/15 bg-base p-4 text-sm" noValidate>
       <p className="font-serif text-lg text-burgundy">Leave your details</p>
       <input name="fullName" required placeholder="Full name" autoComplete="name" aria-label="Full name" className="w-full rounded-md border border-charcoal/15 px-3 py-2" />
       <input name="email" type="email" required placeholder="Email address" autoComplete="email" aria-label="Email address" className="w-full rounded-md border border-charcoal/15 px-3 py-2" />
-      <select name="service" required defaultValue="" aria-label="Service required" className="w-full rounded-md border border-charcoal/15 bg-white px-3 py-2">
+      <select name="service" required defaultValue="" aria-label="Service required" className="w-full rounded-md border border-charcoal/15 bg-base px-3 py-2">
         <option value="" disabled>
           Service required
         </option>
@@ -77,7 +77,7 @@ export function ChatLeadForm({ onDone, onCancel }: { onDone: (msg: string) => vo
       </label>
       {status === "error" && <p className="text-xs text-red-700" role="alert">{error}</p>}
       <div className="flex gap-2 pt-1">
-        <button type="submit" disabled={status === "sending"} className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-burgundy px-4 py-2 font-semibold text-ivory disabled:opacity-60">
+        <button type="submit" disabled={status === "sending"} className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-burgundy px-4 py-2 font-semibold text-white disabled:opacity-60">
           {status === "sending" && <Loader2 className="h-4 w-4 animate-spin" />} Send
         </button>
         <button type="button" onClick={onCancel} className="rounded-full px-4 py-2 text-charcoal/60 hover:text-charcoal">

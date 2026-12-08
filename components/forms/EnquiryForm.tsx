@@ -111,7 +111,7 @@ export function EnquiryForm() {
                 id={i === 0 ? "service" : undefined}
                 className="peer sr-only"
               />
-              <span className="inline-block rounded-full border border-charcoal/20 bg-white px-4 py-2.5 text-sm text-charcoal/80 transition-colors duration-300 hover:border-burgundy peer-checked:border-burgundy peer-checked:bg-burgundy peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-burgundy peer-focus-visible:ring-offset-2">
+              <span className="inline-block rounded-full border border-charcoal/20 bg-base px-4 py-2.5 text-sm text-charcoal/80 transition-colors duration-300 hover:border-burgundy peer-checked:border-burgundy peer-checked:bg-burgundy peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-burgundy peer-focus-visible:ring-offset-2">
                 {o}
               </span>
             </label>

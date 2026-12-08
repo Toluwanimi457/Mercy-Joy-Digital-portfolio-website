@@ -10,13 +10,18 @@ const config: Config = {
     },
     extend: {
       colors: {
-        burgundy: { DEFAULT: "#542B45", deep: "#3F1F33", soft: "#6B3A59" },
-        plum: "#542B45",
-        rose: { DEFAULT: "#E5C6C5", light: "#F4E6E5" },
-        gold: { DEFAULT: "#D3B47D", dark: "#8E6F3C" },
-        ivory: { DEFAULT: "#F8F4EF", deep: "#F1EAE1" },
-        charcoal: "#252126",
-        line: "#E7DFD6",
+        // Dark navy theme. Token names are kept from the original palette so
+        // components stay readable: "burgundy" = primary accent (electric blue),
+        // "ivory" = raised surface, "charcoal" = main text, "base"/"ink" = backgrounds.
+        base: "#05070F",
+        ink: "#03050B",
+        burgundy: { DEFAULT: "#5B7CFF", deep: "#3D5AFE", soft: "#8DA2FF" },
+        plum: "#5B7CFF",
+        rose: { DEFAULT: "#9B7BFF", light: "#141B36" },
+        gold: { DEFAULT: "#8FB3FF", dark: "#A3BCFF" },
+        ivory: { DEFAULT: "#0B1122", deep: "#0F1630" },
+        charcoal: "#EEF1F8",
+        line: "#1B2236",
       },
       fontFamily: {
         serif: ["var(--font-serif)", "Georgia", "serif"],
@@ -30,8 +35,9 @@ const config: Config = {
         lede: ["clamp(1.15rem, 1.5vw, 1.35rem)", { lineHeight: "1.6" }],
       },
       boxShadow: {
-        lift: "0 30px 60px -30px rgba(37, 33, 38, 0.35)",
-        mockup: "0 40px 80px -30px rgba(37, 33, 38, 0.4)",
+        lift: "0 30px 60px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255,255,255,0.04)",
+        mockup: "0 40px 80px -30px rgba(0, 0, 0, 0.85)",
+        glow: "0 10px 40px -10px rgba(91, 124, 255, 0.55)",
       },
       transitionTimingFunction: {
         expo: "cubic-bezier(0.16, 1, 0.3, 1)",

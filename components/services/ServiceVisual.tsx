@@ -64,16 +64,16 @@ export function ServiceVisual({ kind, tone = "light" }: { kind: Service["visual"
         <div className="relative">
           <div className="relative aspect-[16/11] overflow-hidden shadow-mockup">
             <Photo photo={photos.aiPrimary} sizes="(min-width: 1024px) 45vw, 100vw" />
-            <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent" />
           </div>
-          <div className="absolute bottom-4 left-4 right-4 rounded-lg bg-charcoal/85 p-4 text-ivory backdrop-blur-sm md:bottom-6 md:left-6 md:right-auto md:w-[62%]">
+          <div className="absolute bottom-4 left-4 right-4 rounded-lg bg-ink/85 p-4 text-white backdrop-blur-sm md:bottom-6 md:left-6 md:right-auto md:w-[62%]">
             <p className="mb-3 flex items-center gap-2 text-xs font-medium text-gold">
               <Workflow className="h-3.5 w-3.5" /> An example connected workflow
             </p>
             <ol className="grid grid-cols-2 gap-2 text-xs">
               {steps.map(({ I, label }, i) => (
                 <li key={label} className="flex items-center gap-2">
-                  <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${i === 1 ? "bg-gold text-charcoal" : "bg-white/10"}`}>
+                  <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${i === 1 ? "bg-gold text-ink" : "bg-white/10"}`}>
                     <I className="h-3 w-3" />
                   </span>
                   {label}
@@ -100,7 +100,7 @@ export function ServiceVisual({ kind, tone = "light" }: { kind: Service["visual"
               <Photo photo={photos.stockVideo} sizes="(min-width: 1024px) 20vw, 40vw" />
             </div>
           </div>
-          <div className={`mt-3 flex items-center justify-between border-t pt-3 text-xs ${tone === "dark" ? "border-ivory/20 text-ivory/60" : "border-burgundy/15 text-charcoal/50"}`}>
+          <div className={`mt-3 flex items-center justify-between border-t pt-3 text-xs ${tone === "dark" ? "border-ivory/20 text-white/60" : "border-burgundy/15 text-charcoal/50"}`}>
             <span>Licensed for commercial use</span>
             <span>Model and property releases checked</span>
           </div>

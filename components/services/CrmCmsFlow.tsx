@@ -72,7 +72,7 @@ export function CrmCmsFlow() {
               const n = nodes.find((x) => x.id === id)!;
               return (
                 <li key={`${i}-${id}`} className="flex items-center gap-3 animate-fade-up" style={{ animationDelay: `${k * 120}ms` }}>
-                  <span className="flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-medium text-burgundy">
+                  <span className="flex items-center gap-2 rounded-full bg-base px-4 py-2.5 text-sm font-medium text-burgundy">
                     <n.I className="h-4 w-4" aria-hidden="true" />
                     {n.label}
                   </span>

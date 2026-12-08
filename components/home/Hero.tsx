@@ -31,13 +31,15 @@ export function Hero() {
   const lines = ["Creative digital", "solutions for businesses", "ready to grow."];
 
   return (
-    <section className="relative overflow-hidden bg-white pb-16 pt-[104px] md:pb-24 md:pt-[128px]">
-      <div className="container grid gap-12 lg:grid-cols-12 lg:gap-10">
+    <section className="relative overflow-hidden bg-base pb-16 pt-[104px] md:pb-24 md:pt-[128px]">
+      <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-10 h-[520px] w-[520px] rounded-full bg-[#3d5afe] opacity-[0.16] blur-[120px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-20 top-1/3 h-[460px] w-[460px] rounded-full bg-[#7c4dff] opacity-[0.14] blur-[120px]" />
+      <div className="container relative grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7 lg:pt-8">
           <h1 className="text-display-xl text-charcoal">
             {lines.map((l, i) => (
               <span key={l} className="line-mask">
-                <span style={{ ["--d" as string]: `${120 + i * 110}ms` }}>{l}</span>
+                <span className="text-gradient" style={{ ["--d" as string]: `${120 + i * 110}ms` }}>{l}</span>
               </span>
             ))}
           </h1>
@@ -98,13 +100,13 @@ export function Hero() {
                 <Photo photo={s.photo} priority={i === 0} sizes="(min-width: 1024px) 40vw, 100vw" />
               </div>
             ))}
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/70 to-transparent p-6 pt-20 text-white">
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/70 to-transparent p-6 pt-20 text-white">
               <p className="font-serif text-2xl leading-tight">{services[active].title.replace(" (GMB)", "").replace(" (SEO)", "")}</p>
               <p className="mt-1 text-sm text-white/80">{services[active].kicker}</p>
             </div>
             <div className="absolute right-5 top-5 flex gap-1.5" aria-hidden="true">
               {services.map((s, i) => (
-                <span key={s.slug} className={`h-1 rounded-full bg-white transition-all duration-500 ${active === i ? "w-6 opacity-100" : "w-1.5 opacity-50"}`} />
+                <span key={s.slug} className={`h-1 rounded-full bg-base transition-all duration-500 ${active === i ? "w-6 opacity-100" : "w-1.5 opacity-50"}`} />
               ))}
             </div>
           </div>

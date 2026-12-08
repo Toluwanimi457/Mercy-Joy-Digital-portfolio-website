@@ -14,7 +14,7 @@ export function CtaBand({
   href?: string;
 }) {
   return (
-    <section className="bg-burgundy py-24 text-white md:py-36">
+    <section className="bg-band py-24 text-white md:py-36">
       <div className="container text-center">
         <h2 className="mx-auto max-w-4xl text-display-lg text-white">{title}</h2>
         {text && <p className="mx-auto mt-6 max-w-xl text-lede text-white/70">{text}</p>}

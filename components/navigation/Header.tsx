@@ -67,7 +67,7 @@ export function Header() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,box-shadow] duration-500 ease-expo ${
         hidden && !open ? "-translate-y-full" : ""
-      } ${open ? "bg-white" : scrolled ? "bg-white/90 shadow-[0_1px_0_#E7DFD6] backdrop-blur-md" : "bg-white"}`}
+      } ${open ? "bg-base" : scrolled ? "bg-base/80 shadow-[0_1px_0_rgba(255,255,255,0.07)] backdrop-blur-md" : "bg-base"}`}
     >
       <a
         href="#main"
@@ -118,7 +118,7 @@ export function Header() {
                     menu ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
                   }`}
                 >
-                  <div className="grid grid-cols-2 gap-1 rounded-lg border border-line bg-white p-3 shadow-lift">
+                  <div className="grid grid-cols-2 gap-1 rounded-lg border border-line bg-base p-3 shadow-lift">
                     {services.map((s) => (
                       <Link
                         key={s.slug}
@@ -176,7 +176,7 @@ export function Header() {
         </div>
       </nav>
 
-      <div id="mobile-menu" hidden={!open} className="fixed inset-0 top-[76px] overflow-y-auto bg-white md:top-[88px] lg:hidden">
+      <div id="mobile-menu" hidden={!open} className="fixed inset-0 top-[76px] overflow-y-auto bg-base md:top-[88px] lg:hidden">
         <div className="container flex min-h-full flex-col justify-between pb-10 pt-6">
           <ul>
             {siteConfig.nav.map((item, i) => (

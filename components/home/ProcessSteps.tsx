@@ -44,7 +44,7 @@ export function ProcessSteps() {
         <li key={s.t} className="relative grid grid-cols-[2.3rem_1fr] gap-6 pb-14 last:pb-0">
           <span
             className={`relative z-10 flex h-[2.3rem] w-[2.3rem] items-center justify-center rounded-full border text-sm transition-colors duration-500 ${
-              i <= current ? "border-gold bg-gold text-charcoal" : "border-white/25 bg-burgundy text-white/60"
+              i <= current ? "border-gold bg-gold text-ink" : "border-white/25 bg-ink text-white/60"
             }`}
           >
             {i + 1}

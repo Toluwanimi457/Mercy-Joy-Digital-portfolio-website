@@ -13,7 +13,7 @@ export function ProjectVisual({ project, width = 1280 }: { project: Project; wid
   const src = projectImage(project, width);
 
   return (
-    <div className="overflow-hidden rounded-md border border-line bg-white shadow-lift">
+    <div className="overflow-hidden rounded-md border border-line bg-base shadow-lift">
       <div className="flex items-center gap-2 border-b border-line bg-ivory px-4 py-2.5" aria-hidden="true">
         <span className="h-2.5 w-2.5 rounded-full bg-charcoal/15" />
         <span className="h-2.5 w-2.5 rounded-full bg-charcoal/15" />
@@ -22,7 +22,7 @@ export function ProjectVisual({ project, width = 1280 }: { project: Project; wid
       </div>
       <div className="relative aspect-[16/10] bg-ivory">
         {failed ? (
-          <div className="flex h-full flex-col items-center justify-center gap-2 bg-burgundy p-8 text-center text-white">
+          <div className="flex h-full flex-col items-center justify-center gap-2 bg-band p-8 text-center text-white">
             <span className="font-serif text-4xl">{project.title}</span>
             <span className="text-sm text-white/70">{projectHost(project)}</span>
           </div>

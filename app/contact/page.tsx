@@ -21,7 +21,7 @@ export default function ContactPage() {
   const wa = whatsappLink();
   const socials = activeSocialLinks();
   return (
-    <section className="bg-white pb-28 pt-[120px] md:pb-36 md:pt-[150px]">
+    <section className="bg-base pb-28 pt-[120px] md:pb-36 md:pt-[150px]">
       <div className="container grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">

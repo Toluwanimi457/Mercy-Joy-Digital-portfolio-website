@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    color-scheme: light;
+    color-scheme: dark;
   }
   html {
     -webkit-text-size-adjust: 100%;
@@ -20,7 +20,7 @@
     overflow: hidden;
   }
   body {
-    @apply bg-white font-sans text-[1.02rem] leading-relaxed text-charcoal antialiased;
+    @apply bg-base font-sans text-[1.02rem] leading-relaxed text-charcoal antialiased;
     text-rendering: optimizeLegibility;
   }
   h1,
@@ -37,7 +37,7 @@
     @apply bg-burgundy text-white;
   }
   :focus-visible {
-    @apply outline-none ring-2 ring-burgundy ring-offset-2 ring-offset-white;
+    @apply outline-none ring-2 ring-burgundy ring-offset-2 ring-offset-base;
   }
   @media (pointer: fine) {
     .has-cursor,
@@ -61,10 +61,17 @@
     @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-7 py-3.5 text-[0.95rem] font-semibold transition-colors duration-300;
   }
   .btn-primary {
-    @apply btn bg-burgundy text-white hover:bg-burgundy-deep;
+    @apply btn text-white shadow-glow;
+    background-image: linear-gradient(120deg, #3d5afe 0%, #5b4bff 55%, #7c4dff 100%);
+    background-size: 160% 100%;
+    background-position: 0% 0%;
+    transition: background-position 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  }
+  .btn-primary:hover {
+    background-position: 100% 0%;
   }
   .btn-light {
-    @apply btn bg-white text-burgundy hover:bg-ivory;
+    @apply btn bg-white text-[#1a2350] hover:bg-[#e8ecff];
   }
   .btn-ghost {
     @apply btn border border-charcoal/15 text-charcoal hover:border-burgundy hover:text-burgundy;
@@ -107,6 +114,19 @@
   }
   .hairline {
     @apply border-line;
+  }
+  /* Deep navy band with subtle blue/purple light */
+  .bg-band {
+    background-color: #070b1a;
+    background-image:
+      radial-gradient(60% 80% at 88% 0%, rgba(124, 77, 255, 0.26), transparent 60%),
+      radial-gradient(55% 75% at 0% 100%, rgba(61, 90, 254, 0.22), transparent 60%);
+  }
+  .text-gradient {
+    background-image: linear-gradient(100deg, #ffffff 10%, #a9b8ff 55%, #b79bff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 }
 

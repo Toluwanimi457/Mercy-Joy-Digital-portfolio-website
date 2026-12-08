@@ -17,8 +17,8 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: "#542B45",
-          color: "#F8F4EF",
+          background: "linear-gradient(135deg, #05070F 0%, #0B1122 55%, #1B1446 100%)",
+          color: "#EEF1F8",
           fontFamily: "Georgia, serif",
         }}
       >
@@ -28,12 +28,12 @@ export default function OpengraphImage() {
               width: 72,
               height: 72,
               borderRadius: 999,
-              border: "2px solid #D3B47D",
+              border: "2px solid #8FB3FF",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               fontSize: 30,
-              color: "#D3B47D",
+              color: "#8FB3FF",
             }}
           >
             MJ
@@ -42,7 +42,7 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 76, lineHeight: 1.05, maxWidth: 940 }}>Creative Digital Solutions for Businesses Ready to Grow.</div>
-          <div style={{ marginTop: 28, fontSize: 26, color: "#D3B47D", letterSpacing: 4, textTransform: "uppercase" }}>
+          <div style={{ marginTop: 28, fontSize: 26, color: "#8FB3FF", letterSpacing: 4, textTransform: "uppercase" }}>
             {siteConfig.tagline}
           </div>
         </div>

@@ -17,7 +17,7 @@ export default function PortfolioPage() {
         title="Selected work, thoughtfully executed."
         intro="Live websites from our portfolio. Filter by industry, open a project for details, or visit the site directly."
       />
-      <section className="bg-white pb-28 pt-6 md:pb-40">
+      <section className="bg-base pb-28 pt-6 md:pb-40">
         <div className="container">
           <PortfolioGrid />
         </div>
