@@ -25,7 +25,7 @@ export function TestimonialGrid({
   return (
     <div className="grid gap-6 lg:grid-cols-12">
       <Reveal className="lg:col-span-5 lg:row-span-2">
-        <figure className="grain relative flex h-full flex-col justify-between overflow-hidden bg-burgundy p-8 text-ivory md:p-12">
+        <figure className="relative flex h-full flex-col justify-between overflow-hidden bg-burgundy p-8 text-ivory md:p-12">
           <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full border border-gold/25" />
           <div className="relative">
             <div className="flex items-center justify-between gap-4">
@@ -46,7 +46,7 @@ export function TestimonialGrid({
       <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7 lg:row-span-2">
         {rest.map((t, i) => (
           <Reveal key={i} delay={(i % 2) * 80} className={rest.length % 2 === 1 && i === rest.length - 1 ? "sm:col-span-2" : ""}>
-            <figure className="group flex h-full flex-col justify-between bg-ivory p-7 shadow-[0_1px_0_rgba(84,43,69,0.08)] ring-1 ring-burgundy/10 transition-all duration-500 hover:-translate-y-1 hover:shadow-mockup">
+            <figure className="group flex h-full flex-col justify-between bg-ivory p-7 transition-colors duration-500 hover:bg-rose-light/60">
               <div>
                 <div className="flex items-center justify-between gap-4">
                   <Quote className="h-6 w-6 text-gold-dark transition-transform duration-500 group-hover:scale-110" aria-hidden="true" />
@@ -69,7 +69,7 @@ export function TestimonialGrid({
 function ExampleTag({ dark = false }: { dark?: boolean }) {
   return (
     <span
-      className={`rounded-full px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.16em] ${
+      className={`rounded-full px-2.5 py-1 text-xs font-medium ${
         dark ? "bg-ivory/10 text-ivory/80" : "bg-rose-light text-burgundy"
       }`}
     >
@@ -81,7 +81,7 @@ function ExampleTag({ dark = false }: { dark?: boolean }) {
 function Attribution({ t, dark = false, areExample }: { t: Testimonial; dark?: boolean; areExample: boolean }) {
   const sub = dark ? "text-gold" : "text-gold-dark";
   if (areExample) {
-    return <p className={`text-xs font-semibold uppercase tracking-[0.18em] ${sub}`}>{t.projectCategory}</p>;
+    return <p className={`text-sm ${sub}`}>{t.projectCategory}</p>;
   }
   return (
     <div className="flex items-center gap-3">
@@ -99,7 +99,7 @@ function Attribution({ t, dark = false, areExample }: { t: Testimonial; dark?: b
         {(t.role || t.company) && (
           <p className={`text-sm ${dark ? "text-ivory/65" : "text-charcoal/60"}`}>{[t.role, t.company].filter(Boolean).join(", ")}</p>
         )}
-        <p className={`mt-1 text-xs font-semibold uppercase tracking-[0.18em] ${sub}`}>{t.projectCategory}</p>
+        <p className={`mt-1 text-sm ${sub}`}>{t.projectCategory}</p>
       </div>
     </div>
   );

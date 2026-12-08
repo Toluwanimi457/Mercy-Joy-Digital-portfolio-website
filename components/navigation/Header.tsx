@@ -2,19 +2,25 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/lib/configuration/site";
 import { Logo } from "@/components/shared/Logo";
 
+/** Header that tucks away as you scroll down and returns when you scroll up. */
 export function Header() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-
+  const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const lastY = useRef(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 20);
+      setHidden(y > 160 && y > lastY.current);
+      lastY.current = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -32,35 +38,38 @@ export function Header() {
     };
   }, [open]);
 
+  const nav = siteConfig.nav.filter((n) => n.href !== "/contact");
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        open ? "bg-ivory py-3" : scrolled ? "bg-ivory/90 py-2 shadow-[0_1px_0_rgba(84,43,69,0.1)] backdrop-blur-md" : "bg-ivory py-3 md:py-4"
-      }`}
+      className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,box-shadow] duration-500 ease-expo ${
+        hidden && !open ? "-translate-y-full" : ""
+      } ${open ? "bg-white" : scrolled ? "bg-white/90 shadow-[0_1px_0_#E7DFD6] backdrop-blur-md" : "bg-white"}`}
     >
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded focus:bg-burgundy focus:px-4 focus:py-2 focus:text-ivory"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded focus:bg-burgundy focus:px-4 focus:py-2 focus:text-white"
       >
         Skip to content
       </a>
-      <nav aria-label="Main" className="container flex items-center justify-between gap-6">
+      <nav aria-label="Main" className="container flex h-[76px] items-center justify-between gap-6 md:h-[88px]">
         <span className="hidden sm:inline-flex">
-          <Logo variant="header" height={scrolled ? 52 : 60} priority />
+          <Logo variant="header" height={54} priority />
         </span>
         <span className="inline-flex sm:hidden">
-          <Logo variant="monogram" height={48} priority />
+          <Logo variant="monogram" height={46} priority />
         </span>
 
-        <ul className="hidden items-center gap-6 lg:flex xl:gap-8">
-          {siteConfig.nav.map((item) => (
+        <ul className="hidden items-center gap-7 lg:flex">
+          {nav.map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className={`link-underline pb-1 text-[0.78rem] font-medium uppercase tracking-[0.14em] transition-colors text-charcoal/75 hover:text-burgundy ${isActive(item.href) ? "text-burgundy" : ""}`}
+                className={`link-line pb-0.5 text-[0.95rem] transition-colors ${
+                  isActive(item.href) ? "text-burgundy" : "text-charcoal/80 hover:text-burgundy"
+                }`}
               >
                 {item.label}
               </Link>
@@ -69,46 +78,46 @@ export function Header() {
         </ul>
 
         <div className="flex items-center gap-3">
-          <Link href="/contact" className="btn-primary hidden !px-6 !py-3 md:inline-flex lg:hidden xl:inline-flex">
-            Let&apos;s Talk <ArrowUpRight className="h-4 w-4" />
+          <Link
+            href="/contact"
+            aria-current={pathname === "/contact" ? "page" : undefined}
+            className="btn-primary hidden !px-6 !py-3 md:inline-flex"
+          >
+            Start a project
           </Link>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-burgundy/20 text-burgundy transition-colors lg:hidden"
+            className="flex h-11 items-center gap-2 rounded-full border border-charcoal/15 px-4 text-sm font-medium text-charcoal lg:hidden"
           >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            <span className="relative block h-3 w-4" aria-hidden="true">
+              <span className={`absolute left-0 h-px w-4 bg-current transition-all duration-300 ${open ? "top-1.5 rotate-45" : "top-0.5"}`} />
+              <span className={`absolute left-0 h-px w-4 bg-current transition-all duration-300 ${open ? "top-1.5 -rotate-45" : "top-2.5"}`} />
+            </span>
+            {open ? "Close" : "Menu"}
           </button>
         </div>
       </nav>
 
-      <div
-        id="mobile-menu"
-        hidden={!open}
-        className="fixed inset-0 -z-10 overflow-y-auto bg-ivory pt-24 lg:hidden"
-      >
-        <div className="container flex min-h-full flex-col justify-between pb-10 pt-8">
-          <ul className="space-y-1">
+      <div id="mobile-menu" hidden={!open} className="fixed inset-0 top-[76px] overflow-y-auto bg-white md:top-[88px] lg:hidden">
+        <div className="container flex min-h-full flex-col justify-between pb-10 pt-6">
+          <ul>
             {siteConfig.nav.map((item, i) => (
-              <li key={item.href} className="animate-fade-up" style={{ animationDelay: `${i * 50}ms` }}>
+              <li key={item.href} className="animate-fade-up border-b border-line" style={{ animationDelay: `${i * 45}ms` }}>
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`flex items-baseline justify-between border-b border-burgundy/10 py-4 font-serif text-4xl ${
-                    isActive(item.href) ? "text-burgundy" : "text-charcoal"
-                  }`}
+                  className={`block py-4 font-serif text-[2.6rem] leading-tight ${isActive(item.href) ? "text-burgundy" : "text-charcoal"}`}
                 >
                   {item.label}
-                  <span className="font-sans text-xs tracking-widest text-gold-dark">0{i + 1}</span>
                 </Link>
               </li>
             ))}
           </ul>
           <Link href="/contact" className="btn-primary mt-10 w-full">
-            Let&apos;s Talk <ArrowUpRight className="h-4 w-4" />
+            Start a project
           </Link>
         </div>
       </div>

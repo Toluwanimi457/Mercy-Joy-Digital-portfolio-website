@@ -1,3 +1,5 @@
+import { photos, type Photo } from "./images";
+
 export type Service = {
   slug: string;
   number: string;
@@ -12,11 +14,22 @@ export type Service = {
   includes: string[];
   details: { heading: string; body: string }[];
   visual: "browser" | "search" | "profile" | "flow" | "gallery";
+  /** One plain sentence: who it's for / what you get. */
+  short: string;
+  /** Starting price shown on the site, e.g. "$450". Leave "" to show "Quote on request". */
+  startingPrice: string;
+  /** What the price covers, e.g. "per project", "per month". */
+  priceUnit: string;
+  photo: Photo;
 };
 
 export const services: Service[] = [
   {
     slug: "website-design-development",
+    short: "A fast, credible website your team can update without a developer.",
+    startingPrice: "",
+    priceUnit: "per project",
+    photo: photos.webPrimary,
     footerLabel: "Website Design & Development",
     number: "01",
     title: "Website Design & Development",
@@ -56,6 +69,10 @@ export const services: Service[] = [
   },
   {
     slug: "search-engine-optimization",
+    short: "Fix what stops search engines understanding your site, then build visibility month by month.",
+    startingPrice: "",
+    priceUnit: "per month",
+    photo: photos.seoPrimary,
     footerLabel: "SEO",
     number: "02",
     title: "Search Engine Optimization (SEO)",
@@ -95,6 +112,10 @@ export const services: Service[] = [
   },
   {
     slug: "google-business-profile",
+    short: "A complete, accurate profile so people who find you on Google can contact or visit you.",
+    startingPrice: "",
+    priceUnit: "one-off setup",
+    photo: photos.gbpPrimary,
     footerLabel: "Google Business Profile",
     number: "03",
     title: "Google Business Profile (GMB)",
@@ -137,6 +158,10 @@ export const services: Service[] = [
   },
   {
     slug: "ai-integration-automation",
+    short: "Enquiries, customer details and routine admin flowing between your tools without copy-paste.",
+    startingPrice: "",
+    priceUnit: "per project",
+    photo: photos.aiPrimary,
     footerLabel: "AI Integration & Automation",
     number: "04",
     title: "AI Integration & Business Automation",
@@ -176,6 +201,10 @@ export const services: Service[] = [
   },
   {
     slug: "stock-images-video",
+    short: "Licensed photos and video chosen for your industry, with the usage rights spelled out.",
+    startingPrice: "",
+    priceUnit: "per request",
+    photo: photos.stockPrimary,
     footerLabel: "Stock Images & Video",
     number: "05",
     title: "Stock Images & Video Solutions",
@@ -223,3 +252,8 @@ export const formServiceOptions = [
   "Multiple Services",
   "Other",
 ] as const;
+
+/** Price text for a service: "From $X" or "Quote on request". */
+export function priceLabel(s: { startingPrice: string }) {
+  return s.startingPrice ? `From ${s.startingPrice}` : "Quote on request";
+}

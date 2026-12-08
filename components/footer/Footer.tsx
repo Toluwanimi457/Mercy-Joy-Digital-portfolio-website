@@ -19,8 +19,8 @@ export function Footer() {
       <section aria-labelledby="footer-enquiry-heading" className="border-b border-burgundy/10">
         <div className="container grid gap-10 py-16 md:py-20 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="eyebrow text-burgundy">Contact us</p>
-            <h2 id="footer-enquiry-heading" className="mt-5 font-serif text-4xl leading-tight text-burgundy">
+            <p className="kicker">Contact us</p>
+            <h2 id="footer-enquiry-heading" className="mt-4 font-serif text-[2.6rem] leading-tight text-charcoal">
               Start a conversation.
             </h2>
             <p className="mt-4 max-w-sm leading-relaxed text-charcoal/65">
@@ -116,7 +116,7 @@ export function Footer() {
 function FooterCol({ title, children, className = "" }: { title: string; children: ReactNode; className?: string }) {
   return (
     <div className={className}>
-      <h2 className="mb-5 font-sans text-xs font-semibold uppercase tracking-[0.24em] text-burgundy">{title}</h2>
+      <h2 className="mb-5 font-sans text-sm font-semibold text-charcoal">{title}</h2>
       <ul className="space-y-3 text-[0.95rem]">{children}</ul>
     </div>
   );

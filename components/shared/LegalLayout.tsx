@@ -14,7 +14,7 @@ export function LegalLayout({
     <>
       <section className="border-b border-burgundy/10 bg-ivory pb-14 pt-36 md:pt-44">
         <div className="container">
-          <p className="eyebrow text-burgundy">Legal</p>
+          <p className="kicker">Legal</p>
           <h1 className="mt-6 text-display-lg text-burgundy">{title}</h1>
           <p className="mt-6 text-sm text-charcoal/60">Last updated: {siteConfig.legalLastUpdated}</p>
           <p className="mt-6 max-w-3xl border-l-2 border-gold bg-rose-light/50 px-5 py-4 text-sm leading-relaxed text-charcoal/80">

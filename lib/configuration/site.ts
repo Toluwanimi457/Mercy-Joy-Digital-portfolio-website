@@ -17,6 +17,10 @@ export const siteConfig = {
   name: "Mercy Joy Digital",
   shortName: "MJ Digital",
   founder: "Mercy Joy",
+  /** Founder portrait, e.g. "/images/mercy-joy.jpg". Leave "" until a real photo is supplied. */
+  founderPhoto: "",
+  /** Currency shown next to starting prices. */
+  currency: "USD",
   tagline: "Building Better Digital Experiences.",
   description:
     "Mercy Joy Digital helps businesses establish, improve and grow their online presence through website development, SEO, Google Business Profile optimization, AI integration, business automation and professional visual assets.",

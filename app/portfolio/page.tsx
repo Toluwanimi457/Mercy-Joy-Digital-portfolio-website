@@ -14,24 +14,15 @@ export default function PortfolioPage() {
   return (
     <>
       <PageHero
-        eyebrow="Portfolio"
-        title={
-          <>
-            Selected Work. <em className="font-normal italic text-rose">Thoughtfully Executed.</em>
-          </>
-        }
-        intro="Browse by service. Projects marked “Demonstration project” are concept pieces that show the type of work we deliver — they are not client work and report no results."
+        title="Selected work, thoughtfully executed."
+        intro="Browse by service. Projects marked “Concept” show the kind of work we deliver while client case studies are being prepared."
       />
-      <section className="py-20 md:py-28">
+      <section className="bg-white pb-28 pt-6 md:pb-40">
         <div className="container">
           <PortfolioGrid />
         </div>
       </section>
-      <CtaBand
-        title="Have a project in mind?"
-        text="Tell us what you're planning and we'll help you shape it."
-        button="Start Your Project"
-      />
+      <CtaBand title="Have a project in mind?" text="Tell us what you're planning and we'll help you shape it." button="Start a project" />
     </>
   );
 }

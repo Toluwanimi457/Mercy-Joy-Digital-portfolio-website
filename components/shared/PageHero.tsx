@@ -1,47 +1,51 @@
-import { Reveal } from "./Reveal";
 import type { ReactNode } from "react";
+import type { Photo as PhotoType } from "@/lib/configuration/images";
+import { Photo } from "@/components/shared/Photo";
+import { Parallax } from "@/components/motion/Parallax";
 
-/** Editorial page header used on inner pages. */
+/** Light editorial page header: large title, short intro, optional wide photograph with parallax. */
 export function PageHero({
-  eyebrow,
+  label,
   title,
   intro,
+  photo,
   children,
-  tone = "burgundy",
 }: {
-  eyebrow: string;
-  title: ReactNode;
+  label?: string;
+  title: string;
   intro?: string;
+  photo?: PhotoType;
   children?: ReactNode;
-  tone?: "burgundy" | "ivory";
 }) {
-  const dark = tone === "burgundy";
   return (
-    <section
-      className={`relative overflow-hidden pb-20 pt-36 md:pb-28 md:pt-44 ${dark ? "grain bg-burgundy text-ivory" : "bg-ivory text-charcoal"}`}
-    >
-      {dark && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full border border-gold/20"
-        />
-      )}
-      <div className="container relative grid gap-10 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-8">
-          <Reveal>
-            <p className={`eyebrow ${dark ? "text-gold" : "text-burgundy"}`}>{eyebrow}</p>
-          </Reveal>
-          <Reveal delay={80}>
-            <h1 className={`mt-6 text-display-lg ${dark ? "text-ivory" : "text-burgundy"}`}>{title}</h1>
-          </Reveal>
+    <section className="bg-white pt-[120px] md:pt-[150px]">
+      <div className="container">
+        {label && <p className="kicker mb-6 animate-fade-up">{label}</p>}
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <h1 className="text-display-xl text-charcoal lg:col-span-8">
+            <span className="line-mask">
+              <span style={{ ["--d" as string]: "100ms" }}>{title}</span>
+            </span>
+          </h1>
+          {intro && (
+            <p className="text-lede text-charcoal/65 animate-fade-up [animation-delay:350ms] lg:col-span-4 lg:pb-3">{intro}</p>
+          )}
         </div>
-        {intro && (
-          <Reveal delay={160} className="lg:col-span-4">
-            <p className={`text-lg leading-relaxed ${dark ? "text-ivory/75" : "text-charcoal/70"}`}>{intro}</p>
-          </Reveal>
-        )}
+        {children}
       </div>
-      {children}
+      {photo ? (
+        <div className="container mt-14 md:mt-20">
+          <div className="relative aspect-[16/9] overflow-hidden md:aspect-[21/9]">
+            <Parallax speed={0.1}>
+              <Photo photo={photo} priority sizes="100vw" />
+            </Parallax>
+          </div>
+        </div>
+      ) : (
+        <div className="container mt-16 md:mt-20">
+          <div className="h-px bg-line" />
+        </div>
+      )}
     </section>
   );
 }

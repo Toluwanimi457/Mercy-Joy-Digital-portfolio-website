@@ -15,28 +15,14 @@ export default function TestimonialsPage() {
   const { items, areExamples } = displayedTestimonials();
   return (
     <>
-      <PageHero
-        eyebrow="Client experiences"
-        title={
-          <>
-            Words That Reflect <em className="font-normal italic text-rose">Our Work.</em>
-          </>
-        }
-        intro="Thoughtful digital solutions. Meaningful client experiences."
-      />
-
-      <section className="bg-ivory-deep py-20 md:py-28">
+      <PageHero title="Words that reflect our work." intro="Thoughtful digital solutions. Meaningful client experiences." />
+      <section className="bg-white pb-28 pt-4 md:pb-36">
         <div className="container">
           {areExamples && <ExampleNotice className="mb-12" />}
           <TestimonialGrid items={items} areExamples={areExamples} />
         </div>
       </section>
-
-      <CtaBand
-        title="Could your project be the next story we tell?"
-        text="Share your goals and let's explore how we can help."
-        button="Start Your Project"
-      />
+      <CtaBand title="Could your project be the next story we tell?" text="Share your goals and let's explore how we can help." button="Start a project" />
     </>
   );
 }

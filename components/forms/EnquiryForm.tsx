@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent, type ReactNode } from "react";
-import { ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
+import { CheckCircle2, Loader2 } from "lucide-react";
 import { formServiceOptions, services } from "@/lib/configuration/services";
 import { LIMITS, normaliseEnquiry, validateEnquiry, type FieldErrors } from "@/lib/validation/enquiry";
 
@@ -29,7 +29,9 @@ export function EnquiryForm() {
       setStatus("error");
       setMessage("Please check the highlighted fields.");
       const first = Object.keys(v)[0];
-      (form.elements.namedItem(first) as HTMLElement | null)?.focus();
+      const el = form.elements.namedItem(first);
+      if (el instanceof HTMLElement) el.focus();
+      else document.getElementById(first)?.focus();
       return;
     }
 
@@ -56,7 +58,7 @@ export function EnquiryForm() {
 
   if (status === "success") {
     return (
-      <div role="status" className="flex flex-col items-start gap-5 bg-white p-10 shadow-sm">
+      <div role="status" className="flex flex-col items-start gap-5 bg-ivory p-10 md:p-12">
         <CheckCircle2 className="h-10 w-10 text-burgundy" />
         <h3 className="font-serif text-3xl text-burgundy">Thank you — your enquiry has been sent.</h3>
         <p className="text-charcoal/70">
@@ -71,7 +73,7 @@ export function EnquiryForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-x-8 gap-y-7 bg-white p-7 shadow-sm md:grid-cols-2 md:p-10">
+    <form onSubmit={onSubmit} noValidate className="grid gap-x-8 gap-y-8 bg-ivory p-7 md:grid-cols-2 md:p-12">
       <Field label="Full name" name="fullName" required error={errors.fullName}>
         <input id="fullName" name="fullName" autoComplete="name" maxLength={LIMITS.fullName} className="field" aria-invalid={!!errors.fullName} aria-describedby={errors.fullName ? "fullName-error" : undefined} />
       </Field>
@@ -84,18 +86,33 @@ export function EnquiryForm() {
       <Field label="Phone or WhatsApp number" name="phone" error={errors.phone}>
         <input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={LIMITS.phone} placeholder="Include country code" className="field" aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "phone-error" : undefined} />
       </Field>
-      <Field label="Service required" name="service" required error={errors.service}>
-        <select id="service" name="service" defaultValue={preset} className="field" aria-invalid={!!errors.service} aria-describedby={errors.service ? "service-error" : undefined}>
-          <option value="" disabled>
-            Select a service
-          </option>
-          {formServiceOptions.map((o) => (
-            <option key={o} value={o}>
-              {o}
-            </option>
+      <fieldset className="md:col-span-2" aria-describedby={errors.service ? "service-error" : undefined}>
+        <legend className="text-sm font-medium text-charcoal">
+          What do you need? <span className="text-burgundy">*</span>
+        </legend>
+        <div className="mt-4 flex flex-wrap gap-2.5">
+          {formServiceOptions.map((o, i) => (
+            <label key={o} className="cursor-pointer">
+              <input
+                type="radio"
+                name="service"
+                value={o}
+                defaultChecked={o === preset}
+                id={i === 0 ? "service" : undefined}
+                className="peer sr-only"
+              />
+              <span className="inline-block rounded-full border border-charcoal/20 bg-white px-4 py-2.5 text-sm text-charcoal/80 transition-colors duration-300 hover:border-burgundy peer-checked:border-burgundy peer-checked:bg-burgundy peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-burgundy peer-focus-visible:ring-offset-2">
+                {o}
+              </span>
+            </label>
           ))}
-        </select>
-      </Field>
+        </div>
+        {errors.service && (
+          <p id="service-error" className="mt-2 text-sm text-red-700">
+            {errors.service}
+          </p>
+        )}
+      </fieldset>
       <Field label="Project budget (optional)" name="budget" error={errors.budget}>
         <input id="budget" name="budget" maxLength={LIMITS.budget} placeholder="An approximate range is fine" className="field" />
       </Field>
@@ -138,9 +155,7 @@ export function EnquiryForm() {
               <Loader2 className="h-4 w-4 animate-spin" /> Sending…
             </>
           ) : (
-            <>
-              Send Enquiry <ArrowUpRight className="h-4 w-4" />
-            </>
+            "Send enquiry"
           )}
         </button>
       </div>
@@ -169,7 +184,7 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={name} className="text-xs font-semibold uppercase tracking-[0.18em] text-charcoal/60">
+      <label htmlFor={name} className="text-sm font-medium text-charcoal">
         {label} {required && <span className="text-burgundy">*</span>}
       </label>
       {children}

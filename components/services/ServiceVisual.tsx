@@ -36,9 +36,6 @@ export function ServiceVisual({ kind, tone = "light" }: { kind: Service["visual"
           <div className={`absolute left-0 top-0 aspect-square w-[34%] overflow-hidden border-[6px] ${frame} shadow-mockup`}>
             <Photo photo={photos.seoSecondary} sizes="(min-width: 1024px) 16vw, 34vw" />
           </div>
-          <span className="absolute -bottom-4 right-4 rounded-full bg-gold px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-charcoal shadow-lg">
-            Audit · Optimize · Report
-          </span>
         </div>
       );
 
@@ -70,8 +67,8 @@ export function ServiceVisual({ kind, tone = "light" }: { kind: Service["visual"
             <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-transparent" />
           </div>
           <div className="absolute bottom-4 left-4 right-4 rounded-lg bg-charcoal/85 p-4 text-ivory backdrop-blur-sm md:bottom-6 md:left-6 md:right-auto md:w-[62%]">
-            <p className="mb-3 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
-              <Workflow className="h-3.5 w-3.5" /> Connected workflow
+            <p className="mb-3 flex items-center gap-2 text-xs font-medium text-gold">
+              <Workflow className="h-3.5 w-3.5" /> An example connected workflow
             </p>
             <ol className="grid grid-cols-2 gap-2 text-xs">
               {steps.map(({ I, label }, i) => (
@@ -103,9 +100,9 @@ export function ServiceVisual({ kind, tone = "light" }: { kind: Service["visual"
               <Photo photo={photos.stockVideo} sizes="(min-width: 1024px) 20vw, 40vw" />
             </div>
           </div>
-          <div className={`mt-3 flex items-center justify-between border-t pt-3 text-[10px] font-semibold uppercase tracking-[0.2em] ${tone === "dark" ? "border-ivory/20 text-ivory/60" : "border-burgundy/15 text-charcoal/50"}`}>
-            <span>Licence: commercial use</span>
-            <span>Releases: checked</span>
+          <div className={`mt-3 flex items-center justify-between border-t pt-3 text-xs ${tone === "dark" ? "border-ivory/20 text-ivory/60" : "border-burgundy/15 text-charcoal/50"}`}>
+            <span>Licensed for commercial use</span>
+            <span>Model and property releases checked</span>
           </div>
         </div>
       );

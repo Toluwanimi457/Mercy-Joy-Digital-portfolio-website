@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import { siteConfig, activeSocialLinks } from "@/lib/configuration/site";
 import { Header } from "@/components/navigation/Header";
@@ -8,16 +8,18 @@ import { Footer } from "@/components/footer/Footer";
 import { Chatbot } from "@/components/chatbot/Chatbot";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 import { JsonLd } from "@/components/shared/JsonLd";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { Cursor } from "@/components/motion/Cursor";
 
 const serif = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600"],
   style: ["normal", "italic"],
   variable: "--font-serif",
   display: "swap",
 });
 
-const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const sans = Manrope({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -74,6 +76,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <JsonLd data={org} />
+        <SmoothScroll />
+        <Cursor />
         <Header />
         <main id="main">{children}</main>
         <Footer />
