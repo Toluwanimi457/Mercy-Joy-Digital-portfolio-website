@@ -24,14 +24,14 @@ const config: Config = {
         line: "#1B2236",
       },
       fontFamily: {
-        serif: ["var(--font-serif)", "Georgia", "serif"],
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "system-ui", "sans-serif"], // Nunito (headings)
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"], // Open Sans (body)
       },
       fontSize: {
-        "display-2xl": ["clamp(3.25rem, 8.4vw, 8.75rem)", { lineHeight: "0.92", letterSpacing: "-0.025em" }],
-        "display-xl": ["clamp(2.9rem, 6.6vw, 6.5rem)", { lineHeight: "0.96", letterSpacing: "-0.02em" }],
-        "display-lg": ["clamp(2.4rem, 4.8vw, 4.6rem)", { lineHeight: "1.02", letterSpacing: "-0.015em" }],
-        "display-md": ["clamp(2rem, 3.4vw, 3.25rem)", { lineHeight: "1.06", letterSpacing: "-0.01em" }],
+        "display-2xl": ["clamp(3rem, 7.6vw, 7.75rem)", { lineHeight: "1", letterSpacing: "-0.03em" }],
+        "display-xl": ["clamp(2.6rem, 5.8vw, 5.6rem)", { lineHeight: "1.04", letterSpacing: "-0.03em" }],
+        "display-lg": ["clamp(2.2rem, 4.2vw, 4rem)", { lineHeight: "1.08", letterSpacing: "-0.025em" }],
+        "display-md": ["clamp(1.85rem, 3vw, 2.85rem)", { lineHeight: "1.12", letterSpacing: "-0.02em" }],
         lede: ["clamp(1.15rem, 1.5vw, 1.35rem)", { lineHeight: "1.6" }],
       },
       boxShadow: {

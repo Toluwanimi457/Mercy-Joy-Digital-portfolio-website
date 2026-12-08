@@ -19,7 +19,7 @@ export default function OpengraphImage() {
           padding: "72px 80px",
           background: "linear-gradient(135deg, #05070F 0%, #0B1122 55%, #1B1446 100%)",
           color: "#EEF1F8",
-          fontFamily: "Georgia, serif",
+          fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>

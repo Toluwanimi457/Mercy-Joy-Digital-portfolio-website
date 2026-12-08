@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Nunito, Open_Sans } from "next/font/google";
 import "./globals.css";
 import { siteConfig, activeSocialLinks } from "@/lib/configuration/site";
 import { Header } from "@/components/navigation/Header";
@@ -11,15 +11,18 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Cursor } from "@/components/motion/Cursor";
 
-const serif = Cormorant_Garamond({
+// Headings: Nunito. (The "serif" variable name is kept so existing
+// `font-serif` heading classes pick up Nunito without renaming.)
+const serif = Nunito({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["500", "600", "700", "800"],
   style: ["normal", "italic"],
   variable: "--font-serif",
   display: "swap",
 });
 
-const sans = Manrope({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+// Body and descriptions: Open Sans.
+const sans = Open_Sans({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
