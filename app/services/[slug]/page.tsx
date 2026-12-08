@@ -76,9 +76,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             </div>
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
-            <div className={s.visual === "flow" ? "" : s.visual === "search" ? "" : "rounded-sm bg-ivory/95 p-6 md:p-8"}>
-              <ServiceVisual kind={s.visual} tone={s.visual === "flow" ? "dark" : "light"} />
-            </div>
+            <ServiceVisual kind={s.visual} tone="dark" />
           </div>
         </div>
       </section>

@@ -5,7 +5,8 @@ import { services } from "@/lib/configuration/services";
 import { projects } from "@/lib/configuration/portfolio";
 import { pageMetadata } from "@/lib/configuration/seo";
 import { Reveal } from "@/components/shared/Reveal";
-import { BrowserFrame, PhoneFrame, PhoneSketch, SiteSketch, DashboardSketch } from "@/components/shared/Mockups";
+import { Photo } from "@/components/shared/Photo";
+import { photos } from "@/lib/configuration/images";
 import { ServiceVisual } from "@/components/services/ServiceVisual";
 import { ProjectVisual } from "@/components/portfolio/ProjectVisual";
 import { TestimonialPlaceholders } from "@/components/testimonials/TestimonialPlaceholders";
@@ -73,22 +74,18 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Asymmetrical mockup composition */}
-          <div className="relative lg:col-span-6" aria-hidden="true">
-            <div className="relative mx-auto max-w-[620px] animate-fade-up [animation-delay:200ms]">
-              <div className="absolute -left-6 -top-6 h-[80%] w-[70%] bg-rose/15" />
-              <BrowserFrame url="yourbusiness.com" className="relative">
-                <SiteSketch palette={{ bg: "#F8F4EF", accent: "#542B45", ink: "#252126" }} />
-              </BrowserFrame>
-              <div className="absolute -bottom-16 -left-4 w-[52%] md:-left-12">
-                <BrowserFrame url="dashboard" dark>
-                  <DashboardSketch palette={{ bg: "#1d1a1e", accent: "#D3B47D", ink: "#F8F4EF" }} />
-                </BrowserFrame>
+          {/* Asymmetrical editorial photo composition */}
+          <div className="relative lg:col-span-6">
+            <div className="relative mx-auto max-w-[600px] pb-16 pl-10 animate-fade-up [animation-delay:200ms] md:pb-20 md:pl-16">
+              <div aria-hidden="true" className="absolute -right-4 -top-4 h-[70%] w-[60%] border border-gold/50" />
+              <div className="relative aspect-[4/5] overflow-hidden shadow-mockup">
+                <Photo photo={photos.heroDesk} priority sizes="(min-width: 1024px) 40vw, 90vw" />
               </div>
-              <div className="absolute -bottom-20 right-2 w-[26%] animate-float md:-right-6">
-                <PhoneFrame>
-                  <PhoneSketch palette={{ bg: "#FFFFFF", accent: "#D3B47D", ink: "#252126" }} />
-                </PhoneFrame>
+              <div className="absolute bottom-0 left-0 aspect-[4/3] w-[52%] overflow-hidden border-[6px] border-burgundy shadow-mockup">
+                <Photo photo={photos.heroWireframes} priority sizes="(min-width: 1024px) 22vw, 50vw" />
+              </div>
+              <div className="absolute -right-2 bottom-24 hidden rounded-full bg-ivory px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-burgundy shadow-lg md:block">
+                Design · Visibility · Automation
               </div>
             </div>
           </div>

@@ -1,11 +1,13 @@
 import Image from "next/image";
 import type { Project } from "@/lib/configuration/portfolio";
-import { BrowserFrame, DashboardSketch, GridSketch, PhoneFrame, PhoneSketch, SiteSketch } from "@/components/shared/Mockups";
+import { BrowserFrame } from "@/components/shared/Mockups";
+import { Photo } from "@/components/shared/Photo";
 
-/** Shows a real screenshot when supplied; otherwise an illustrative mockup in the project palette. */
-export function ProjectVisual({ project, index = 0 }: { project: Project; index?: number }) {
-  const { palette, mockup } = project;
-
+/**
+ * Shows a real project screenshot in a browser frame when one is supplied;
+ * otherwise a representative photograph for the project's service.
+ */
+export function ProjectVisual({ project, sizes = "(min-width: 768px) 50vw, 100vw" }: { project: Project; index?: number; sizes?: string }) {
   if (project.image) {
     return (
       <BrowserFrame url={project.liveUrl?.replace(/^https?:\/\//, "") || "project preview"}>
@@ -15,32 +17,9 @@ export function ProjectVisual({ project, index = 0 }: { project: Project; index?
   }
 
   return (
-    <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden p-[8%]" style={{ background: palette.bg }}>
-      <div
-        aria-hidden="true"
-        className="absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-25"
-        style={{ border: `1px solid ${palette.accent}` }}
-      />
-      {mockup === "phone" ? (
-        <div className="flex w-full items-end justify-center gap-[6%]">
-          <PhoneFrame className="w-[34%] translate-y-4">
-            <PhoneSketch palette={{ ...palette, bg: "#ffffff" }} />
-          </PhoneFrame>
-          <PhoneFrame className="w-[30%] -translate-y-2 opacity-95">
-            <PhoneSketch palette={{ bg: palette.accent, accent: palette.bg, ink: palette.ink === "#F8F4EF" ? "#252126" : "#ffffff" }} />
-          </PhoneFrame>
-        </div>
-      ) : (
-        <BrowserFrame className="w-full" dark={palette.bg === "#252126" || palette.bg === "#1F2A2E" || palette.bg === "#3F1F33"}>
-          {mockup === "dashboard" ? (
-            <DashboardSketch palette={{ ...palette, bg: "#ffffff" }} />
-          ) : mockup === "grid" ? (
-            <GridSketch palette={{ ...palette, bg: "#ffffff" }} />
-          ) : (
-            <SiteSketch palette={{ ...palette, bg: "#ffffff" }} variant={index} />
-          )}
-        </BrowserFrame>
-      )}
+    <div className="relative aspect-[4/3] overflow-hidden bg-ivory-deep">
+      <Photo photo={project.photo} sizes={sizes} />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-charcoal/25 to-transparent" />
     </div>
   );
 }

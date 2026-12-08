@@ -106,6 +106,7 @@ The form validates in the browser and again on the server. It also has a honeypo
 ## Updating content
 
 - **Logo:** the official logo is in `public/logos/` in three versions: `logo-header.png` (no tagline, used in the navigation), `logo-full.png` (with tagline, used in the footer) and `logo-monogram.png` (MJ mark, used on phones). The favicon is `app/icon.png` and `app/apple-icon.png`. The logo is burgundy, so it is always placed on ivory or light backgrounds and never on a white box. To update it, replace those files, keeping the names, and adjust the sizes in `siteConfig.logo`.
+- **Photos:** all photos are defined in `lib/configuration/images.ts`. They come from [Unsplash](https://unsplash.com/license) (free for commercial use; no Unsplash+ or sponsored images), and each entry records the photographer and source page. To use your own photo, put it in `public/images/` and change that entry's `src`. Portfolio entries use these photos as stand-ins until real project screenshots are added (`image`).
 - **Testimonials:** add approved entries to `testimonials` in `lib/configuration/site.ts`. The placeholder slots disappear automatically.
 - **Portfolio:** edit `lib/configuration/portfolio.ts`. For a real project, set `isDemonstration: false`, add `image` (a screenshot in `public/images/`) and optionally `liveUrl`, and fill in **verified** results only.
 - **Founder photo:** replace the placeholder block in `app/about/page.tsx` with a `next/image` of an approved photo.

@@ -98,9 +98,7 @@ export default function ServicesPage() {
 
               <div className={`lg:col-span-6 ${reverse ? "lg:order-1 lg:col-start-1" : "lg:col-start-7"}`}>
                 <Reveal mask>
-                  <div className={i === 2 ? "bg-burgundy/95 px-6 py-12" : i === 4 ? "bg-white p-6 shadow-sm" : ""}>
-                    <ServiceVisual kind={s.visual} />
-                  </div>
+                  <ServiceVisual kind={s.visual} />
                 </Reveal>
                 <Reveal delay={120}>
                   <h3 className="mt-12 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-charcoal/50">

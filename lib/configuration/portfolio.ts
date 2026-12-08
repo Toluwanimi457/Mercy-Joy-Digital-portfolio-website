@@ -9,6 +9,8 @@
  * false, and fill in real, client-approved details only.
  */
 
+import { photos, type Photo } from "./images";
+
 export type PortfolioCategory =
   | "Website Design & Development"
   | "SEO"
@@ -38,6 +40,7 @@ export type Project = {
   solution: string;
   execution: string;
   results: string; // verified results only
+  photo: Photo; // representative photo (Unsplash License) — replace with a real screenshot for verified work
   image?: string; // real screenshot path, when available
   liveUrl?: string;
 };
@@ -48,6 +51,7 @@ const RESULTS_PLACEHOLDER =
 export const projects: Project[] = [
   {
     slug: "concept-professional-services-website",
+    photo: photos.pfServices,
     title: "Professional Services Website",
     category: "Website Design & Development",
     industry: "Professional services (concept)",
@@ -68,6 +72,7 @@ export const projects: Project[] = [
   },
   {
     slug: "concept-boutique-ecommerce",
+    photo: photos.pfEcommerce,
     title: "Boutique E-commerce Store",
     category: "Website Design & Development",
     industry: "Retail / e-commerce (concept)",
@@ -84,6 +89,7 @@ export const projects: Project[] = [
   },
   {
     slug: "concept-seo-audit-roadmap",
+    photo: photos.pfSeo,
     title: "Technical SEO Audit & Roadmap",
     category: "SEO",
     industry: "Service business (concept)",
@@ -99,6 +105,7 @@ export const projects: Project[] = [
   },
   {
     slug: "concept-business-profile-optimization",
+    photo: photos.gbpPrimary,
     title: "Business Profile Optimization",
     category: "Google Business Profile",
     industry: "Hospitality (concept)",
@@ -114,6 +121,7 @@ export const projects: Project[] = [
   },
   {
     slug: "concept-enquiry-automation",
+    photo: photos.pfAutomation,
     title: "Enquiry-to-CRM Automation",
     category: "AI Automation",
     industry: "Agency / services (concept)",
@@ -130,6 +138,7 @@ export const projects: Project[] = [
   },
   {
     slug: "concept-visual-asset-library",
+    photo: photos.stockVideo,
     title: "Curated Visual Asset Library",
     category: "Digital Assets",
     industry: "Wellness brand (concept)",

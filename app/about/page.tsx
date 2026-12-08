@@ -5,6 +5,8 @@ import { pageMetadata } from "@/lib/configuration/seo";
 import { PageHero } from "@/components/shared/PageHero";
 import { Reveal } from "@/components/shared/Reveal";
 import { CtaBand } from "@/components/shared/CtaBand";
+import { Photo } from "@/components/shared/Photo";
+import { photos } from "@/lib/configuration/images";
 
 export const metadata = pageMetadata({
   title: "About",
@@ -76,6 +78,9 @@ export default function AboutPage() {
             <h2 id="story-heading" className="mt-6 text-display-md text-burgundy">
               Why Mercy Joy Digital exists.
             </h2>
+            <div className="relative mt-10 aspect-[4/3] overflow-hidden shadow-mockup">
+              <Photo photo={photos.aboutStory} sizes="(min-width: 1024px) 30vw, 100vw" />
+            </div>
           </Reveal>
           <Reveal delay={100} className="space-y-6 text-lg leading-relaxed text-charcoal/75 lg:col-span-7 lg:col-start-6">
             <p>
@@ -147,6 +152,9 @@ export default function AboutPage() {
             <h2 id="approach-heading" className="mt-6 text-display-md text-ivory">
               Strategy, technology and creativity — in that order.
             </h2>
+            <div className="relative mt-10 aspect-[5/4] overflow-hidden">
+              <Photo photo={photos.aboutApproach} sizes="(min-width: 1024px) 38vw, 100vw" />
+            </div>
           </Reveal>
           <div className="space-y-10 lg:col-span-6 lg:col-start-7">
             {[
