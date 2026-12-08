@@ -82,16 +82,21 @@ All variables are listed in `.env.example`. **Never commit `.env.local`.** It is
 | `NEXT_PUBLIC_CONTACT_EMAIL` | no | Public business email. Shows a labelled placeholder while empty |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | no | International format, digits only (e.g. `447700900000`). The WhatsApp button stays hidden until this is set |
 | `NEXT_PUBLIC_SOCIAL_*` | no | Instagram / LinkedIn / Facebook / X URLs. Only links that are filled in are shown |
-| `RESEND_API_KEY` | **yes** | Sends enquiry emails ([resend.com](https://resend.com)) |
-| `CONTACT_TO_EMAIL` | **yes** | Inbox that receives enquiries (separate several with commas) |
-| `CONTACT_FROM_EMAIL` | **yes** | Verified sender, e.g. `Mercy Joy Digital <hello@yourdomain.com>` |
+| `CONTACT_TO_EMAIL` | **yes** | Inbox that receives every enquiry (contact page, footer form, chat) |
+| `RESEND_API_KEY` | **yes** | Optional: send through [Resend](https://resend.com) instead of FormSubmit |
+| `CONTACT_FROM_EMAIL` | **yes** | Optional (with Resend): verified sender, e.g. `Mercy Joy Digital <hello@yourdomain.com>` |
 | `AI_PROVIDER` | no | `anthropic` (default) or `openai` |
 | `AI_API_KEY` | **yes** | API key for the chosen provider |
 | `AI_MODEL` | no | Optional model override |
 
-### How the enquiry form works
+### How the enquiry forms work
 
-The form validates in the browser and again on the server. It also has a honeypot field for spam bots and a rate limit (5 submissions per 10 minutes per IP). Each submission is sent as an email through Resend. If the Resend variables are missing, the form **shows an honest error** and does not fake a success message.
+There are three ways to send an enquiry: the **Contact page** (`/contact`), the **footer form** on every page, and **"Leave my details"** in the chat. All three post to `/api/contact`. That endpoint validates the enquiry in the browser and again on the server, includes a honeypot field for spam bots, and is rate limited to 5 submissions per 10 minutes per IP. It then emails the enquiry to `CONTACT_TO_EMAIL` (code in `lib/email/deliver.ts`):
+
+- **Default: [FormSubmit](https://formsubmit.co).** This needs no account. The first enquiry triggers a one-time **"Activate Form"** email to `CONTACT_TO_EMAIL`. Click the link once, and every enquiry after that is delivered. Replying to an enquiry email replies to the visitor.
+- **Optional: Resend.** If `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` are set, enquiries are sent through Resend from your own domain.
+
+If delivery fails, the visitor sees an honest error message and never a fake "sent" message.
 
 ### How the chatbot works
 

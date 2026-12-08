@@ -4,24 +4,47 @@ import { Mail, MessageCircle } from "lucide-react";
 import { activeSocialLinks, siteConfig, whatsappLink } from "@/lib/configuration/site";
 import { services } from "@/lib/configuration/services";
 import { Logo } from "@/components/shared/Logo";
+import { FooterEnquiryForm } from "@/components/forms/FooterEnquiryForm";
 
 export function Footer() {
   const wa = whatsappLink();
+  const email = siteConfig.contact.email;
   const socials = activeSocialLinks();
+  const hasDirectContact = Boolean(email || wa || socials.length);
   const year = new Date().getFullYear();
 
   return (
     <footer className="border-t border-burgundy/10 bg-ivory-deep text-charcoal/75">
-      <div className="container grid gap-14 py-20 md:grid-cols-2 lg:grid-cols-12">
+      {/* Footer enquiry form */}
+      <section aria-labelledby="footer-enquiry-heading" className="border-b border-burgundy/10">
+        <div className="container grid gap-10 py-16 md:py-20 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="eyebrow text-burgundy">Contact us</p>
+            <h2 id="footer-enquiry-heading" className="mt-5 font-serif text-4xl leading-tight text-burgundy">
+              Start a conversation.
+            </h2>
+            <p className="mt-4 max-w-sm leading-relaxed text-charcoal/65">
+              Tell us a little about your business and what you need. We&apos;ll reply by email. For more detail, use
+              the{" "}
+              <Link href="/contact" className="text-burgundy underline underline-offset-4">
+                full contact page
+              </Link>
+              .
+            </p>
+          </div>
+          <div className="lg:col-span-7 lg:col-start-6">
+            <FooterEnquiryForm />
+          </div>
+        </div>
+      </section>
+
+      <div className="container grid gap-14 py-16 md:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <Logo variant="full" height={92} />
           <p className="mt-6 max-w-xs font-serif text-2xl leading-snug text-burgundy">{siteConfig.tagline}</p>
-          <Link href="/contact" className="btn-primary mt-8 !py-3">
-            Start Your Project
-          </Link>
         </div>
 
-        <FooterCol title="Explore" className="lg:col-span-2">
+        <FooterCol title="Explore" className={hasDirectContact ? "lg:col-span-2" : "lg:col-span-3 lg:col-start-7"}>
           {siteConfig.nav.map((n) => (
             <li key={n.href}>
               <Link href={n.href} className="link-underline hover:text-burgundy">
@@ -41,44 +64,33 @@ export function Footer() {
           ))}
         </FooterCol>
 
-        <FooterCol title="Contact" className="lg:col-span-3">
-          <li>
-            {siteConfig.contact.email ? (
-              <a href={`mailto:${siteConfig.contact.email}`} className="inline-flex items-center gap-2 hover:text-burgundy">
-                <Mail className="h-4 w-4 text-gold-dark" /> {siteConfig.contact.email}
-              </a>
-            ) : (
-              <span className="inline-flex items-center gap-2 text-charcoal/45">
-                <Mail className="h-4 w-4 text-gold-dark/60" /> Email: [to be added]
-              </span>
-            )}
-          </li>
-          <li>
-            {wa ? (
-              <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-burgundy">
-                <MessageCircle className="h-4 w-4 text-gold-dark" /> Chat on WhatsApp
-              </a>
-            ) : (
-              <span className="inline-flex items-center gap-2 text-charcoal/45">
-                <MessageCircle className="h-4 w-4 text-gold-dark/60" /> WhatsApp: [to be added]
-              </span>
-            )}
-          </li>
-          <li>
-            <Link href="/contact" className="link-underline hover:text-burgundy">
-              Enquiry form
-            </Link>
-          </li>
-          {socials.length > 0 && (
-            <li className="flex flex-wrap gap-x-4 gap-y-1 pt-2">
-              {socials.map((s) => (
-                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-burgundy">
-                  {s.label}
+        {hasDirectContact && (
+          <FooterCol title="Get in touch" className="lg:col-span-3">
+            {email && (
+              <li>
+                <a href={`mailto:${email}`} className="inline-flex items-center gap-2 hover:text-burgundy">
+                  <Mail className="h-4 w-4 text-gold-dark" /> {email}
                 </a>
-              ))}
-            </li>
-          )}
-        </FooterCol>
+              </li>
+            )}
+            {wa && (
+              <li>
+                <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-burgundy">
+                  <MessageCircle className="h-4 w-4 text-gold-dark" /> Chat on WhatsApp
+                </a>
+              </li>
+            )}
+            {socials.length > 0 && (
+              <li className="flex flex-wrap gap-x-4 gap-y-1 pt-2">
+                {socials.map((s) => (
+                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-burgundy">
+                    {s.label}
+                  </a>
+                ))}
+              </li>
+            )}
+          </FooterCol>
+        )}
       </div>
 
       <div className="border-t border-burgundy/10">
@@ -104,7 +116,7 @@ export function Footer() {
 function FooterCol({ title, children, className = "" }: { title: string; children: ReactNode; className?: string }) {
   return (
     <div className={className}>
-      <h2 className="mb-5 font-sans text-xs font-semibold uppercase tracking-[0.24em] text-burgundy-dark">{title}</h2>
+      <h2 className="mb-5 font-sans text-xs font-semibold uppercase tracking-[0.24em] text-burgundy">{title}</h2>
       <ul className="space-y-3 text-[0.95rem]">{children}</ul>
     </div>
   );

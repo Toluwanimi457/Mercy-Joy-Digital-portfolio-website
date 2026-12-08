@@ -54,13 +54,13 @@ export function Header() {
           <Logo variant="monogram" height={48} priority />
         </span>
 
-        <ul className="hidden items-center gap-8 lg:flex">
+        <ul className="hidden items-center gap-6 lg:flex xl:gap-8">
           {siteConfig.nav.map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className={`link-underline pb-1 text-[0.82rem] font-medium uppercase tracking-[0.16em] transition-colors text-charcoal/75 hover:text-burgundy ${isActive(item.href) ? "text-burgundy" : ""}`}
+                className={`link-underline pb-1 text-[0.78rem] font-medium uppercase tracking-[0.14em] transition-colors text-charcoal/75 hover:text-burgundy ${isActive(item.href) ? "text-burgundy" : ""}`}
               >
                 {item.label}
               </Link>
@@ -69,7 +69,7 @@ export function Header() {
         </ul>
 
         <div className="flex items-center gap-3">
-          <Link href="/contact" className="btn-primary hidden !px-6 !py-3 md:inline-flex">
+          <Link href="/contact" className="btn-primary hidden !px-6 !py-3 md:inline-flex lg:hidden xl:inline-flex">
             Let&apos;s Talk <ArrowUpRight className="h-4 w-4" />
           </Link>
           <button

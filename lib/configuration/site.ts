@@ -58,6 +58,7 @@ export const siteConfig = {
     { label: "Testimonials", href: "/testimonials" },
     { label: "Portfolio", href: "/portfolio" },
     { label: "FAQ", href: "/faq" },
+    { label: "Contact", href: "/contact" },
   ],
 
   legal: [

@@ -7,7 +7,7 @@ import { Reveal } from "@/components/shared/Reveal";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 
 export const metadata = pageMetadata({
-  title: "Let's Talk",
+  title: "Contact",
   description:
     "Start a project with Mercy Joy Digital. Tell us about your business and goals, and we'll get back to you to discuss next steps.",
   path: "/contact",
@@ -30,44 +30,42 @@ export default function ContactPage() {
         <div className="container grid gap-14 lg:grid-cols-12">
           <aside className="lg:col-span-4">
             <Reveal>
-              <h2 className="text-4xl text-burgundy">Other ways to reach us</h2>
-              <ul className="mt-10 space-y-8">
-                <li className="flex gap-4">
-                  <Mail className="mt-1 h-5 w-5 shrink-0 text-gold-dark" />
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-charcoal/50">Email</p>
-                    {siteConfig.contact.email ? (
-                      <a href={`mailto:${siteConfig.contact.email}`} className="mt-1 block text-lg text-burgundy underline-offset-4 hover:underline">
-                        {siteConfig.contact.email}
-                      </a>
-                    ) : (
-                      <p className="mt-1 text-charcoal/50">
-                        <span className="placeholder-tag">[Business email to be added]</span>
-                      </p>
-                    )}
-                  </div>
-                </li>
-                <li className="flex gap-4">
-                  <MessageCircle className="mt-1 h-5 w-5 shrink-0 text-gold-dark" />
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-charcoal/50">WhatsApp</p>
-                    {wa ? (
-                      <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-1 block text-lg text-burgundy underline-offset-4 hover:underline">
-                        Message us on WhatsApp
-                      </a>
-                    ) : (
-                      <p className="mt-1 text-charcoal/50">
-                        <span className="placeholder-tag">[WhatsApp number to be added]</span>
-                      </p>
-                    )}
-                  </div>
-                </li>
-                <li className="flex gap-4">
-                  <MessagesSquare className="mt-1 h-5 w-5 shrink-0 text-gold-dark" />
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-charcoal/50">Chat</p>
-                    <p className="mt-1 text-charcoal/70">Use the chat button at the bottom-right of any page.</p>
-                  </div>
+              <h2 className="text-4xl text-burgundy">How it works</h2>
+              <ol className="mt-10 space-y-8">
+                {[
+                  ["Send your enquiry", "Tell us about your business, the service you need and what you'd like to achieve."],
+                  ["We review it", "Your enquiry comes straight to our inbox, and we read every message personally."],
+                  ["We reply by email", "We'll get back to you to discuss your project and the next steps."],
+                ].map(([t, d], i) => (
+                  <li key={t} className="flex gap-4">
+                    <span className="font-serif text-3xl leading-none text-gold-dark">0{i + 1}</span>
+                    <div>
+                      <p className="font-semibold text-charcoal">{t}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-charcoal/65">{d}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <ul className="mt-12 space-y-5 border-t border-burgundy/15 pt-8">
+                {siteConfig.contact.email && (
+                  <li className="flex items-center gap-3">
+                    <Mail className="h-5 w-5 shrink-0 text-gold-dark" />
+                    <a href={`mailto:${siteConfig.contact.email}`} className="text-burgundy underline-offset-4 hover:underline">
+                      {siteConfig.contact.email}
+                    </a>
+                  </li>
+                )}
+                {wa && (
+                  <li className="flex items-center gap-3">
+                    <MessageCircle className="h-5 w-5 shrink-0 text-gold-dark" />
+                    <a href={wa} target="_blank" rel="noopener noreferrer" className="text-burgundy underline-offset-4 hover:underline">
+                      Message us on WhatsApp
+                    </a>
+                  </li>
+                )}
+                <li className="flex items-center gap-3">
+                  <MessagesSquare className="h-5 w-5 shrink-0 text-gold-dark" />
+                  <span className="text-charcoal/70">Or use the chat button at the bottom-right of any page.</span>
                 </li>
               </ul>
               <p className="mt-12 border-t border-burgundy/15 pt-6 text-sm leading-relaxed text-charcoal/60">
