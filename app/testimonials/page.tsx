@@ -2,7 +2,8 @@ import { displayedTestimonials } from "@/lib/configuration/site";
 import { pageMetadata } from "@/lib/configuration/seo";
 import { PageHero } from "@/components/shared/PageHero";
 import { CtaBand } from "@/components/shared/CtaBand";
-import { ExampleNotice, TestimonialGrid } from "@/components/testimonials/TestimonialGrid";
+import { TestimonialGrid } from "@/components/testimonials/TestimonialGrid";
+import { ReviewInvite } from "@/components/testimonials/ReviewInvite";
 import { ReviewForm } from "@/components/testimonials/ReviewForm";
 
 export const metadata = pageMetadata({
@@ -13,7 +14,7 @@ export const metadata = pageMetadata({
 });
 
 export default function TestimonialsPage() {
-  const { items, areExamples } = displayedTestimonials();
+  const { items } = displayedTestimonials();
   return (
     <>
       <PageHero title="Words that reflect our work." intro="Thoughtful digital solutions. Meaningful client experiences.">
@@ -29,8 +30,7 @@ export default function TestimonialsPage() {
 
       <section className="bg-base pb-28 pt-4 md:pb-36">
         <div className="container">
-          {areExamples && <ExampleNotice className="mb-12" />}
-          <TestimonialGrid items={items} areExamples={areExamples} />
+          {items.length > 0 ? <TestimonialGrid items={items} areExamples={false} /> : <ReviewInvite reviewHref="#leave-a-review" />}
         </div>
       </section>
 

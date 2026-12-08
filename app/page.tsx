@@ -14,7 +14,8 @@ import { AreasServed } from "@/components/home/AreasServed";
 import { ScrollText } from "@/components/motion/ScrollText";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Accordion } from "@/components/shared/Accordion";
-import { ExampleNotice, TestimonialGrid } from "@/components/testimonials/TestimonialGrid";
+import { TestimonialGrid } from "@/components/testimonials/TestimonialGrid";
+import { ReviewInvite } from "@/components/testimonials/ReviewInvite";
 
 export const metadata = {
   ...pageMetadata({
@@ -140,8 +141,7 @@ export default function HomePage() {
               )}
             </div>
           </div>
-          {t.areExamples && <ExampleNotice className="mb-10" />}
-          <TestimonialGrid items={t.items} areExamples={t.areExamples} limit={5} />
+          {t.items.length > 0 ? <TestimonialGrid items={t.items} areExamples={false} limit={5} /> : <ReviewInvite />}
         </div>
       </section>
 
