@@ -50,7 +50,7 @@ lib/
     seo.ts              per-page metadata helper
   chatbot/              system prompt, demo answers, AI provider adapter
   validation/           form validation and rate limiter
-public/logos/           logo files (currently placeholders — see below)
+public/logos/           official logo (header, full, monogram) — transparent PNGs
 ```
 
 ## Getting started
@@ -105,7 +105,7 @@ The form validates in the browser and again on the server. It also has a honeypo
 
 ## Updating content
 
-- **Logo:** replace the files in `public/logos/` with the official transparent exports, keeping the same file names (or update the paths in `siteConfig.logo`). Replace `app/icon.svg` with the MJ monogram, then set `logo.isPlaceholder` to `false`. Use files with true transparency. Never put a background box behind the logo.
+- **Logo:** the official logo is in `public/logos/` in three versions: `logo-header.png` (no tagline, used in the navigation), `logo-full.png` (with tagline, used in the footer) and `logo-monogram.png` (MJ mark, used on phones). The favicon is `app/icon.png` and `app/apple-icon.png`. The logo is burgundy, so it is always placed on ivory or light backgrounds and never on a white box. To update it, replace those files, keeping the names, and adjust the sizes in `siteConfig.logo`.
 - **Testimonials:** add approved entries to `testimonials` in `lib/configuration/site.ts`. The placeholder slots disappear automatically.
 - **Portfolio:** edit `lib/configuration/portfolio.ts`. For a real project, set `isDemonstration: false`, add `image` (a screenshot in `public/images/`) and optionally `liveUrl`, and fill in **verified** results only.
 - **Founder photo:** replace the placeholder block in `app/about/page.tsx` with a `next/image` of an approved photo.

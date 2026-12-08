@@ -57,7 +57,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     "@type": "Organization",
     name: siteConfig.name,
     url: siteConfig.url,
-    logo: `${siteConfig.url}${siteConfig.logo.main}`,
+    logo: `${siteConfig.url}${siteConfig.logo.full.src}`,
     slogan: siteConfig.tagline,
     description: siteConfig.description,
     founder: { "@type": "Person", name: siteConfig.founder },

@@ -7,16 +7,11 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { siteConfig } from "@/lib/configuration/site";
 import { Logo } from "@/components/shared/Logo";
 
-/** Pages whose top section is burgundy, so the transparent header uses light text. */
-const DARK_TOP = ["/", "/about", "/services", "/testimonials", "/portfolio", "/faq", "/contact"];
-
 export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
-  const darkTop = DARK_TOP.includes(pathname) || pathname.startsWith("/services/");
-  const light = darkTop && !scrolled && !open;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -42,8 +37,8 @@ export function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled && !open ? "bg-ivory/90 py-3 shadow-[0_1px_0_rgba(84,43,69,0.08)] backdrop-blur-md" : "py-5 md:py-7"
-      } ${open ? "bg-ivory" : ""}`}
+        open ? "bg-ivory py-3" : scrolled ? "bg-ivory/90 py-2 shadow-[0_1px_0_rgba(84,43,69,0.1)] backdrop-blur-md" : "bg-ivory py-3 md:py-4"
+      }`}
     >
       <a
         href="#main"
@@ -53,10 +48,10 @@ export function Header() {
       </a>
       <nav aria-label="Main" className="container flex items-center justify-between gap-6">
         <span className="hidden sm:inline-flex">
-          <Logo variant={light ? "mainOnDark" : "main"} height={scrolled ? 40 : 46} priority />
+          <Logo variant="header" height={scrolled ? 52 : 60} priority />
         </span>
         <span className="inline-flex sm:hidden">
-          <Logo variant={light ? "mainOnDark" : "compact"} height={light ? 40 : 42} priority />
+          <Logo variant="monogram" height={48} priority />
         </span>
 
         <ul className="hidden items-center gap-8 lg:flex">
@@ -65,9 +60,7 @@ export function Header() {
               <Link
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className={`link-underline pb-1 text-[0.82rem] font-medium uppercase tracking-[0.16em] transition-colors ${
-                  light ? "text-ivory/85 hover:text-ivory" : "text-charcoal/75 hover:text-burgundy"
-                } ${isActive(item.href) ? (light ? "text-ivory" : "text-burgundy") : ""}`}
+                className={`link-underline pb-1 text-[0.82rem] font-medium uppercase tracking-[0.16em] transition-colors text-charcoal/75 hover:text-burgundy ${isActive(item.href) ? "text-burgundy" : ""}`}
               >
                 {item.label}
               </Link>
@@ -76,7 +69,7 @@ export function Header() {
         </ul>
 
         <div className="flex items-center gap-3">
-          <Link href="/contact" className={`hidden md:inline-flex ${light ? "btn-gold" : "btn-primary"} !px-6 !py-3`}>
+          <Link href="/contact" className="btn-primary hidden !px-6 !py-3 md:inline-flex">
             Let&apos;s Talk <ArrowUpRight className="h-4 w-4" />
           </Link>
           <button
@@ -85,9 +78,7 @@ export function Header() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors lg:hidden ${
-              light ? "border-ivory/30 text-ivory" : "border-burgundy/20 text-burgundy"
-            }`}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-burgundy/20 text-burgundy transition-colors lg:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

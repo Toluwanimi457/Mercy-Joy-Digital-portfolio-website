@@ -2,40 +2,42 @@ import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/lib/configuration/site";
 
-type Variant = "main" | "mainOnDark" | "compact";
+type Variant = keyof typeof siteConfig.logo;
 
 /**
- * Renders the transparent logo asset defined in siteConfig.logo.
- * No background box is placed behind the logo.
+ * Renders the official transparent logo. Always used on light backgrounds,
+ * with no box behind it, and never stretched (width follows the aspect ratio).
  */
 export function Logo({
-  variant = "main",
+  variant = "header",
   className = "",
   priority = false,
-  height = 44,
+  height = 48,
+  link = true,
 }: {
   variant?: Variant;
   className?: string;
   priority?: boolean;
   height?: number;
+  link?: boolean;
 }) {
-  const { logo } = siteConfig;
-  const src = logo[variant];
-  const isCompact = variant === "compact";
-  const ratio = isCompact ? 1 : logo.width / logo.height;
-  const width = Math.round(height * ratio);
-
+  const asset = siteConfig.logo[variant];
+  const width = Math.round((height * asset.width) / asset.height);
+  const img = (
+    <Image
+      src={asset.src}
+      alt={siteConfig.name}
+      width={width}
+      height={height}
+      priority={priority}
+      sizes={`${width}px`}
+      style={{ height, width: "auto" }}
+    />
+  );
+  if (!link) return <span className={`inline-flex shrink-0 ${className}`}>{img}</span>;
   return (
     <Link href="/" aria-label={`${siteConfig.name} — home`} className={`inline-flex shrink-0 items-center ${className}`}>
-      <Image
-        src={src}
-        alt={siteConfig.name}
-        width={width}
-        height={height}
-        priority={priority}
-        unoptimized={src.endsWith(".svg")}
-        style={{ height, width: "auto" }}
-      />
+      {img}
     </Link>
   );
 }

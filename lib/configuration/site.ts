@@ -23,21 +23,17 @@ export const siteConfig = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.example.com").replace(/\/$/, ""),
 
   /**
-   * LOGO ASSETS
-   * Replace the files in /public/logos with the official transparent
-   * logo exports (SVG or PNG with true transparency), keeping the same
-   * file names — or update the paths below.
-   * `isPlaceholder: true` shows a typographic stand-in wordmark.
-   * Set it to false once the official files are in place.
+   * LOGO ASSETS — official Mercy Joy Digital logo (transparent PNG).
+   * - header:   logo without the tagline line, for the navigation bar
+   * - full:     complete logo with tagline, for the footer
+   * - monogram: MJ mark only, for small screens (favicon is app/icon.png)
+   * The logo is burgundy, so it is always placed on light (ivory) backgrounds.
+   * Never place a white box behind it.
    */
   logo: {
-    isPlaceholder: true,
-    main: "/logos/logo-horizontal.svg", // header, light backgrounds
-    mainOnDark: "/logos/logo-horizontal-light.svg", // header over burgundy / footer
-    compact: "/logos/logo-compact.svg", // mobile navigation
-    monogram: "/logos/monogram.svg", // favicon source (also app/icon.svg)
-    width: 220,
-    height: 48,
+    header: { src: "/logos/logo-header.png", width: 1100, height: 340 },
+    full: { src: "/logos/logo-full.png", width: 1400, height: 433 },
+    monogram: { src: "/logos/logo-monogram.png", width: 520, height: 435 },
   },
 
   /** CONTACT — leave empty until confirmed. */
