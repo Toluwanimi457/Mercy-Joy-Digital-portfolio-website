@@ -17,6 +17,7 @@ export function Header() {
   const [menu, setMenu] = useState(false); // desktop services dropdown
   const [mobileServices, setMobileServices] = useState(false);
   const menuRef = useRef<HTMLLIElement>(null);
+  const pointerType = useRef("");
   const lastY = useRef(0);
 
   useEffect(() => {
@@ -106,7 +107,15 @@ export function Header() {
                     aria-expanded={menu}
                     aria-controls="services-menu"
                     aria-label="Show service pages"
-                    onClick={() => setMenu((v) => !v)}
+                    onPointerDown={(e) => {
+                      pointerType.current = e.pointerType;
+                    }}
+                    onClick={() => {
+                      // Mouse users get the menu on hover; clicking keeps it open.
+                      if (pointerType.current === "mouse") setMenu(true);
+                      else setMenu((v) => !v);
+                      pointerType.current = "";
+                    }}
                     className="flex h-7 w-7 items-center justify-center rounded-full text-charcoal/70 hover:text-burgundy"
                   >
                     <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${menu ? "rotate-180" : ""}`} aria-hidden="true" />
