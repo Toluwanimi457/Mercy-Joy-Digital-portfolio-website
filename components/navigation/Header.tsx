@@ -61,7 +61,7 @@ export function Header() {
     };
   }, [open]);
 
-  const nav = siteConfig.nav.filter((n) => n.href !== "/contact");
+  const nav = siteConfig.nav;
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
@@ -84,7 +84,7 @@ export function Header() {
           <Logo variant="monogram" height={46} priority />
         </span>
 
-        <ul className="hidden items-center gap-7 lg:flex">
+        <ul className="hidden items-center gap-6 lg:flex xl:gap-7">
           {nav.map((item) =>
             item.href === "/services" ? (
               <li

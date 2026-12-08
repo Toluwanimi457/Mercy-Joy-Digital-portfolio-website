@@ -177,8 +177,8 @@ export default function ContactPage() {
                 time zone.
               </p>
               <p className="mt-4 text-sm text-white/60">
-                Working with clients in the United States, United Kingdom, Canada, Australia, Nigeria, Europe, the
-                Middle East and worldwide.
+                Working with clients in the United States, United Kingdom, Canada, Australia, Europe, the Middle
+                East and worldwide.
               </p>
             </div>
 

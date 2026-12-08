@@ -53,7 +53,7 @@ export const siteConfig = {
     whatsappMessage: "Hello Mercy Joy Digital, I'd like to discuss a project.",
     /** Numbers listed on the Contact page. `call` adds a tel: link, `whatsapp` a WhatsApp link. */
     phones: [
-      // { label: "Nigeria", number: "+234 ...", call: true, whatsapp: true },
+      // { label: "Main", number: "+...", call: true, whatsapp: true },
       // { label: "UK", number: "+44 ...", call: false, whatsapp: true },
     ] as { label: string; number: string; call: boolean; whatsapp: boolean }[],
     /** Optional external enquiry form (e.g. Google Forms). */
@@ -136,7 +136,6 @@ export const siteConfig = {
       { name: "United Kingdom", flag: "gb" },
       { name: "Canada", flag: "ca" },
       { name: "Australia", flag: "au" },
-      { name: "Nigeria", flag: "ng" },
       { name: "Europe", flag: "eu" },
       { name: "Middle East", flag: "" },
       { name: "Worldwide", flag: "" },
