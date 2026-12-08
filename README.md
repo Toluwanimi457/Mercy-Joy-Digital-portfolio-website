@@ -83,8 +83,8 @@ All variables are listed in `.env.example`. **Never commit `.env.local`.** It is
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | no | International format, digits only (e.g. `447700900000`). The WhatsApp button stays hidden until this is set |
 | `NEXT_PUBLIC_SOCIAL_*` | no | Instagram / LinkedIn / Facebook / X URLs. Only links that are filled in are shown |
 | `CONTACT_TO_EMAIL` | **yes** | Inbox that receives every enquiry (contact page, footer form, chat) |
-| `RESEND_API_KEY` | **yes** | Optional: send through [Resend](https://resend.com) instead of FormSubmit |
-| `CONTACT_FROM_EMAIL` | **yes** | Optional (with Resend): verified sender, e.g. `Mercy Joy Digital <hello@yourdomain.com>` |
+| `RESEND_API_KEY` | **yes** | [Resend](https://resend.com) API key that sends the enquiry emails |
+| `CONTACT_FROM_EMAIL` | no | Sender. Use `Mercy Joy Digital <onboarding@resend.dev>` until a domain is verified in Resend |
 | `AI_PROVIDER` | no | `anthropic` (default) or `openai` |
 | `AI_API_KEY` | **yes** | API key for the chosen provider |
 | `AI_MODEL` | no | Optional model override |
@@ -93,8 +93,14 @@ All variables are listed in `.env.example`. **Never commit `.env.local`.** It is
 
 There are three ways to send an enquiry: the **Contact page** (`/contact`), the **footer form** on every page, and **"Leave my details"** in the chat. All three post to `/api/contact`. That endpoint validates the enquiry in the browser and again on the server, includes a honeypot field for spam bots, and is rate limited to 5 submissions per 10 minutes per IP. It then emails the enquiry to `CONTACT_TO_EMAIL` (code in `lib/email/deliver.ts`):
 
-- **Default: [FormSubmit](https://formsubmit.co).** This needs no account. The first enquiry triggers a one-time **"Activate Form"** email to `CONTACT_TO_EMAIL`. Click the link once, and every enquiry after that is delivered. Replying to an enquiry email replies to the visitor.
-- **Optional: Resend.** If `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` are set, enquiries are sent through Resend from your own domain.
+Emails are sent through **[Resend](https://resend.com)**, which has a free plan:
+
+1. Sign up at resend.com **using the same address as `CONTACT_TO_EMAIL`**.
+2. Create an API key (Sending access) and set it as `RESEND_API_KEY` in Vercel.
+3. Keep `CONTACT_FROM_EMAIL` as `Mercy Joy Digital <onboarding@resend.dev>`. Before a domain is verified, Resend only delivers to the account owner's own address, which is exactly where enquiries should go.
+4. Optional, later: verify your own domain in Resend and switch the sender to `hello@yourdomain.com`.
+
+Replying to an enquiry email replies directly to the visitor.
 
 If delivery fails, the visitor sees an honest error message and never a fake "sent" message.
 

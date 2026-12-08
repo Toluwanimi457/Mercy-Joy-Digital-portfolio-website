@@ -1,21 +1,20 @@
 /**
- * Enquiry email delivery — server-side only.
+ * Enquiry email delivery — server-side only, via Resend (https://resend.com).
  *
- * Providers, in order of preference:
- *  1. Resend        — if RESEND_API_KEY + CONTACT_FROM_EMAIL are set (branded sender, best deliverability)
- *  2. FormSubmit    — no account needed; forwards to CONTACT_TO_EMAIL.
- *                     The FIRST submission sends a one-time "Activate form"
- *                     email to that inbox; click it once and every later
- *                     enquiry is delivered.
- *
- * CONTACT_TO_EMAIL is required in both cases and is never sent to the browser.
+ * Required env vars (never sent to the browser):
+ *  - CONTACT_TO_EMAIL    inbox that receives enquiries
+ *  - RESEND_API_KEY      Resend API key
+ *  - CONTACT_FROM_EMAIL  sender. Before a domain is verified in Resend, use
+ *                        "Mercy Joy Digital <onboarding@resend.dev>" — Resend then
+ *                        delivers only to the email address of the Resend account
+ *                        owner, so CONTACT_TO_EMAIL must be that address.
  */
 import "server-only";
 import { siteConfig } from "@/lib/configuration/site";
 import { escapeHtml, type EnquiryInput } from "@/lib/validation/enquiry";
 
 export type DeliveryResult =
-  | { ok: true; provider: "resend" | "formsubmit" }
+  | { ok: true; provider: "resend" }
   | { ok: false; reason: "not_configured" | "needs_activation" | "failed"; detail?: string };
 
 function rows(d: EnquiryInput): [string, string][] {
@@ -38,7 +37,6 @@ export async function deliverEnquiry(d: EnquiryInput): Promise<DeliveryResult> {
   const subject = `New enquiry: ${d.service} — ${d.fullName}`;
   const r = rows(d);
 
-  // 1) Resend
   const resendKey = process.env.RESEND_API_KEY;
   const from = process.env.CONTACT_FROM_EMAIL;
   if (resendKey && from) {
@@ -61,34 +59,6 @@ export async function deliverEnquiry(d: EnquiryInput): Promise<DeliveryResult> {
     return { ok: false, reason: "failed", detail: `resend ${res.status}` };
   }
 
-  // 2) FormSubmit (no account)
-  const target = to.split(",")[0].trim();
-  const payload: Record<string, string> = {
-    _subject: subject,
-    _template: "table",
-    _captcha: "false",
-    _replyto: d.email,
-  };
-  for (const [k, v] of r) payload[k] = v;
-  payload["Project details"] = d.details || "—";
-
-  const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(target)}`, {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      accept: "application/json",
-      // FormSubmit expects submissions to come from a website.
-      origin: siteConfig.url,
-      referer: `${siteConfig.url}/contact`,
-    },
-    body: JSON.stringify(payload),
-  });
-  const body = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
-  const success = body.success === true || body.success === "true";
-  if (res.ok && success) return { ok: true, provider: "formsubmit" };
-
-  const msg = body.message || `HTTP ${res.status}`;
-  console.error("[contact] FormSubmit response:", msg);
-  if (/activat|confirm/i.test(msg)) return { ok: false, reason: "needs_activation", detail: msg };
-  return { ok: false, reason: "failed", detail: msg };
+  // Resend is required for delivery.
+  return { ok: false, reason: "not_configured" };
 }

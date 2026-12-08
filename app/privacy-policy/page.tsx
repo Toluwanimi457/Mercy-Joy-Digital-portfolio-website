@@ -111,7 +111,7 @@ export default function PrivacyPolicyPage() {
           Website hosting — <P>[e.g. Vercel]</P>
         </li>
         <li>
-          Email delivery for enquiry forms — FormSubmit (formsubmit.co), which forwards enquiries to our inbox
+          Email delivery for enquiry forms — Resend (resend.com)
         </li>
         <li>
           AI chat assistant — <P>[AI provider, if enabled]</P>
