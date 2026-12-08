@@ -12,7 +12,12 @@ import { Accordion } from "@/components/shared/Accordion";
 import { Photo } from "@/components/shared/Photo";
 import { Parallax } from "@/components/motion/Parallax";
 import { Magnetic } from "@/components/motion/Magnetic";
-import { processSteps } from "@/lib/configuration/process";
+import { additionalTechnologies, platforms, serviceContent } from "@/lib/configuration/service-content";
+import { licensingInfo } from "@/lib/configuration/stock-catalogue";
+import { SectionGrid } from "@/components/services/SectionGrid";
+import { PlatformBlocks } from "@/components/services/PlatformBlocks";
+import { CrmCmsFlow } from "@/components/services/CrmCmsFlow";
+import { StockCatalogue } from "@/components/services/StockCatalogue";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -43,8 +48,9 @@ export default async function ServiceDetailPage({ params }: Props) {
   const s = getService(slug);
   if (!s) notFound();
 
+  const c = serviceContent[s.slug];
   const others = services.filter((x) => x.slug !== s.slug);
-  const qs = (relatedFaqs[s.slug] || []).map((i) => faqs[i]).filter(Boolean);
+  const qs = [...c.faqs, ...(relatedFaqs[s.slug] || []).map((i) => faqs[i]).filter(Boolean)];
 
   return (
     <>
@@ -126,50 +132,160 @@ export default async function ServiceDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Included + visual */}
-      <section className="bg-ivory py-24 md:py-36">
-        <div className="container grid items-center gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <h2 className="text-display-md text-charcoal">What&apos;s included</h2>
-            <ul className="mt-8 border-t border-charcoal/15">
-              {s.includes.map((x) => (
-                <li key={x} className="flex items-center justify-between border-b border-charcoal/15 py-4 text-charcoal/80">
-                  {x}
-                  <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
-                </li>
-              ))}
-            </ul>
+      {/* Service-specific detail */}
+      <section className="bg-white pb-24 md:pb-32">
+        <div className="container">
+          <div className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
+            <h2 className="text-display-md text-charcoal lg:col-span-6">{c.sectionsHeading}</h2>
+            <p className="text-lede text-charcoal/65 lg:col-span-5 lg:col-start-8">{c.sectionsIntro}</p>
           </div>
-          <div className="lg:col-span-6 lg:col-start-7">
+          <SectionGrid sections={c.sections} />
+        </div>
+      </section>
+
+      {s.slug === "website-design-development" && (
+        <>
+          <section className="border-t border-line bg-white py-20 md:py-28">
+            <div className="container grid gap-8 lg:grid-cols-12 lg:items-end">
+              <h2 className="text-display-lg text-charcoal lg:col-span-6">Platforms and tools we work with</h2>
+              <div className="lg:col-span-6">
+                <p className="text-lede text-charcoal/65">
+                  Website builders, an ecommerce platform, design tools and hosting each do a different job. Here&apos;s
+                  how we use each one.
+                </p>
+                <nav aria-label="Jump to a platform" className="mt-6 flex flex-wrap gap-2">
+                  {platforms.map((p) => (
+                    <a
+                      key={p.name}
+                      href={`#platform-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                      className="rounded-full border border-charcoal/15 px-4 py-2 text-sm text-charcoal/75 transition-colors hover:border-burgundy hover:text-burgundy"
+                    >
+                      {p.name}
+                    </a>
+                  ))}
+                  <a href="#platform-more" className="rounded-full border border-charcoal/15 px-4 py-2 text-sm text-charcoal/75 transition-colors hover:border-burgundy hover:text-burgundy">
+                    More technologies
+                  </a>
+                </nav>
+              </div>
+            </div>
+          </section>
+          <PlatformBlocks platforms={platforms} />
+          <section id="platform-more" className="scroll-mt-24 bg-white py-20 md:py-28">
+            <div className="container grid gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <p className="text-sm font-medium text-burgundy">Additional technologies</p>
+                <h3 className="mt-3 font-serif text-[clamp(2.4rem,4vw,3.6rem)] leading-none text-charcoal">And whatever else the project needs</h3>
+                <p className="mt-6 text-lede text-charcoal/65">{additionalTechnologies.body}</p>
+                <Link href="/contact?service=website-design-development" className="btn-primary mt-8">
+                  Ask about your platform
+                </Link>
+              </div>
+              <ul className="self-end lg:col-span-6 lg:col-start-7">
+                {additionalTechnologies.items.map((x) => (
+                  <li key={x} className="border-b border-line py-3.5 text-charcoal/80 first:border-t">
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        </>
+      )}
+
+      {s.slug === "ai-integration-automation" && (
+        <section className="bg-burgundy py-24 text-white md:py-32">
+          <div className="container">
+            <div className="mb-14 grid gap-6 lg:grid-cols-12 lg:items-end">
+              <h2 className="text-display-lg text-white lg:col-span-6">CRM + CMS integration</h2>
+              <p className="text-lede text-white/70 lg:col-span-5 lg:col-start-8">
+                Your CRM holds your customers; your CMS holds your website content. Connected, they share information
+                automatically. Choose an example to see the flow.
+              </p>
+            </div>
+            <CrmCmsFlow />
+          </div>
+        </section>
+      )}
+
+      {s.slug === "stock-images-video" && (
+        <>
+          <section id="catalogue" className="scroll-mt-24 bg-ivory py-24 md:py-32">
+            <div className="container">
+              <div className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
+                <h2 className="text-display-lg text-charcoal lg:col-span-6">Visual asset catalogue</h2>
+                <p className="text-lede text-charcoal/65 lg:col-span-5 lg:col-start-8">
+                  Search by keyword, filter by industry and type, and request what you need. Licence terms are
+                  confirmed in writing before anything is supplied.
+                </p>
+              </div>
+              <StockCatalogue />
+            </div>
+          </section>
+          <section className="bg-white py-24 md:py-32">
+            <div className="container grid gap-12 lg:grid-cols-12">
+              <h2 className="text-display-md text-charcoal lg:col-span-4">Licensing, explained plainly</h2>
+              <ul className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:col-span-8">
+                {licensingInfo.map((l) => (
+                  <li key={l.t} className="bg-white p-8">
+                    <h3 className="font-serif text-[1.6rem] text-charcoal">{l.t}</h3>
+                    <p className="mt-2 text-charcoal/65">{l.d}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        </>
+      )}
+
+      {/* Approach */}
+      <section className="bg-white py-24 md:py-32">
+        <div className="container grid items-center gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <h2 className="max-w-2xl text-display-md text-charcoal">How we approach it</h2>
+            <div className="mt-10 space-y-8">
+              {s.details.map((d) => (
+                <div key={d.heading} className="border-l border-gold pl-6">
+                  <h3 className="font-serif text-[1.65rem] leading-tight text-charcoal">{d.heading}</h3>
+                  <p className="mt-2 text-charcoal/65">{d.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="lg:col-span-5 lg:col-start-8">
             <ServiceVisual kind={s.visual} />
           </div>
         </div>
       </section>
 
-      {/* Approach */}
-      <section className="bg-white py-24 md:py-36">
-        <div className="container">
-          <h2 className="max-w-2xl text-display-md text-charcoal">How we approach it</h2>
-          <div className="mt-14 grid gap-12 md:grid-cols-3">
-            {s.details.map((d) => (
-              <div key={d.heading} className="border-t border-charcoal/15 pt-8">
-                <h3 className="font-serif text-[1.75rem] leading-tight text-charcoal">{d.heading}</h3>
-                <p className="mt-4 text-charcoal/65">{d.body}</p>
-              </div>
-            ))}
+      {/* Tools */}
+      {c.tools && (
+        <section className="border-t border-line bg-white py-20">
+          <div className="container grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-4">
+              <h2 className="font-serif text-[2.2rem] leading-tight text-charcoal">{c.tools.heading}</h2>
+              <p className="mt-2 text-charcoal/65">{c.tools.intro}</p>
+            </div>
+            <ul className="flex flex-wrap gap-3 lg:col-span-8">
+              {c.tools.items.map((t) => (
+                <li key={t} className="rounded-full border border-charcoal/15 px-5 py-3 font-medium text-charcoal">
+                  {t}
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Process */}
-      <section className="bg-burgundy py-24 text-white md:py-32">
+      <section className="bg-charcoal py-24 text-white md:py-32">
         <div className="container">
-          <h2 className="text-display-md text-white">From first message to launch</h2>
-          <ol className="mt-14 grid gap-10 md:grid-cols-5">
-            {processSteps.map((p, i) => (
+          <h2 className="text-display-md text-white">{c.processHeading}</h2>
+          <ol className={`mt-14 grid gap-10 sm:grid-cols-2 ${c.process.length === 6 ? "lg:grid-cols-6" : c.process.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-5"}`}>
+            {c.process.map((p, i) => (
               <li key={p.t} className="border-t border-white/20 pt-6">
                 <span className="text-sm text-gold">Step {i + 1}</span>
-                <h3 className="mt-3 font-serif text-[1.7rem] text-white">{p.t}</h3>
+                <h3 className="mt-3 font-serif text-[1.6rem] leading-tight text-white">{p.t}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/65">{p.d}</p>
               </li>
             ))}

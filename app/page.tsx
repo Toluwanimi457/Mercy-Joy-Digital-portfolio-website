@@ -77,8 +77,7 @@ export default function HomePage() {
               Selected work
             </h2>
             <p className="mt-4 max-w-lg text-charcoal/65">
-              Drag or scroll to browse. Projects marked &ldquo;Concept&rdquo; show the kind of work we deliver while
-              client case studies are being prepared.
+              Live websites from our portfolio. Drag or scroll to browse, and open any project to visit the site.
             </p>
           </div>
           <Link href="/portfolio" className="link-line self-start pb-1 font-medium text-burgundy md:self-auto">
@@ -86,6 +85,38 @@ export default function HomePage() {
           </Link>
         </div>
         <WorkRail />
+      </section>
+
+      {/* Why choose us */}
+      <section className="bg-white py-28 md:py-40" aria-labelledby="why-heading">
+        <div className="container grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-32">
+              <h2 id="why-heading" className="text-display-lg text-charcoal">
+                Why businesses choose Mercy Joy Digital
+              </h2>
+              <p className="mt-6 max-w-md text-lede text-charcoal/65">
+                One partner for your website, your visibility and the systems behind them, so nothing falls between
+                providers.
+              </p>
+            </div>
+          </div>
+          <dl className="border-t border-charcoal/15 lg:col-span-7">
+            {[
+              ["Built around your business", "Solutions shaped by your goals and customers, not a one-size-fits-all package."],
+              ["Design and development under one roof", "Strategy, design, build and launch handled together, so the result is consistent."],
+              ["The right platform for the job", "WordPress, Shopify, Wix, Squarespace or custom code, chosen for how you work."],
+              ["Clear, regular communication", "Plain-language updates at every stage and a written proposal before work starts."],
+              ["Attention to detail", "Speed, accessibility, mobile layouts and the small things visitors notice."],
+              ["Support after launch", "Maintenance, reporting and improvements as your business grows."],
+            ].map(([t, d]) => (
+              <div key={t} className="group grid gap-2 border-b border-charcoal/15 py-7 md:grid-cols-[1fr_1.15fr] md:gap-10">
+                <dt className="font-serif text-[1.75rem] leading-tight text-charcoal transition-colors duration-300 group-hover:text-burgundy">{t}</dt>
+                <dd className="text-charcoal/65 md:pt-1.5">{d}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </section>
 
       {/* Process */}

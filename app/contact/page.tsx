@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { Mail, MessageCircle } from "lucide-react";
-import { siteConfig, whatsappLink } from "@/lib/configuration/site";
+import { activeSocialLinks, siteConfig, whatsappLink } from "@/lib/configuration/site";
 import { pageMetadata } from "@/lib/configuration/seo";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 
@@ -19,6 +19,7 @@ const steps = [
 
 export default function ContactPage() {
   const wa = whatsappLink();
+  const socials = activeSocialLinks();
   return (
     <section className="bg-white pb-28 pt-[120px] md:pb-36 md:pt-[150px]">
       <div className="container grid gap-16 lg:grid-cols-12">
@@ -44,6 +45,15 @@ export default function ContactPage() {
                 </li>
               ))}
             </ol>
+            {socials.length > 0 && (
+              <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                {socials.map((so) => (
+                  <a key={so.label} href={so.href} target="_blank" rel="noopener noreferrer" className="link-line pb-0.5 text-burgundy">
+                    {so.label}
+                  </a>
+                ))}
+              </p>
+            )}
             {(siteConfig.contact.email || wa) && (
               <ul className="mt-10 space-y-3 border-t border-line pt-8">
                 {siteConfig.contact.email && (

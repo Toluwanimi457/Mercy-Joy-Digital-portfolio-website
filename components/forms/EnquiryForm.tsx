@@ -12,6 +12,16 @@ type Status = "idle" | "sending" | "success" | "error";
 export function EnquiryForm() {
   const params = useSearchParams();
   const preset = services.find((s) => s.slug === params.get("service"))?.formValue ?? "";
+  const platform = params.get("platform");
+  const collection = params.get("collection");
+  const asset = params.get("asset");
+  const prefill = platform
+    ? `I'm interested in a ${platform} project. `
+    : asset
+      ? `I'd like to request this asset: ${asset}. `
+      : collection
+        ? `I'd like images or videos from the ${collection} collection. `
+        : "";
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [message, setMessage] = useState("");
@@ -118,7 +128,7 @@ export function EnquiryForm() {
       </Field>
       <div className="md:col-span-2">
         <Field label="Project details" name="details" required error={errors.details}>
-          <textarea id="details" name="details" rows={5} maxLength={LIMITS.details} placeholder="Tell us about your business, your goals and what you'd like to achieve." className="field resize-y" aria-invalid={!!errors.details} aria-describedby={errors.details ? "details-error" : undefined} />
+          <textarea id="details" name="details" rows={5} defaultValue={prefill} maxLength={LIMITS.details} placeholder="Tell us about your business, your goals and what you'd like to achieve." className="field resize-y" aria-invalid={!!errors.details} aria-describedby={errors.details ? "details-error" : undefined} />
         </Field>
       </div>
 

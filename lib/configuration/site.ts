@@ -53,6 +53,7 @@ export const siteConfig = {
     { label: "LinkedIn", href: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || "" },
     { label: "Facebook", href: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK || "" },
     { label: "X", href: process.env.NEXT_PUBLIC_SOCIAL_X || "" },
+    { label: "Fiverr", href: process.env.NEXT_PUBLIC_SOCIAL_FIVERR || "" },
   ],
 
   nav: [

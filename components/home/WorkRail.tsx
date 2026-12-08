@@ -42,19 +42,18 @@ export function WorkRail() {
       aria-label="Selected work"
     >
       {projects.map((p) => (
-        <li key={p.slug} className="w-[82vw] shrink-0 snap-start select-none sm:w-[56vw] lg:w-[38vw]">
+        <li key={p.slug} className="w-[82vw] shrink-0 snap-start select-none sm:w-[60vw] lg:w-[44vw]">
           <Link href={`/portfolio/${p.slug}`} data-cursor="View" draggable={false} className="group block">
-            <div className="overflow-hidden">
-              <div className="transition-transform duration-[1200ms] ease-expo group-hover:scale-[1.04]">
-                <ProjectVisual project={p} sizes="(min-width: 1024px) 38vw, 82vw" />
-              </div>
+            <div className="transition-transform duration-[900ms] ease-expo group-hover:-translate-y-1.5">
+              <ProjectVisual project={p} width={900} />
             </div>
             <div className="mt-5 flex items-start justify-between gap-6">
               <div>
                 <h3 className="font-serif text-[1.8rem] leading-tight text-charcoal transition-colors group-hover:text-burgundy">{p.title}</h3>
-                <p className="mt-1 text-sm text-charcoal/60">{p.category}</p>
+                <p className="mt-1 text-sm text-charcoal/60">
+                  {p.industry}, {p.location}
+                </p>
               </div>
-              {p.isDemonstration && <span className="mt-2 shrink-0 text-xs text-charcoal/50">Concept</span>}
             </div>
           </Link>
         </li>

@@ -6,7 +6,7 @@ import { PortfolioGrid } from "@/components/portfolio/PortfolioGrid";
 export const metadata = pageMetadata({
   title: "Portfolio",
   description:
-    "Selected work from Mercy Joy Digital across website design, SEO, Google Business Profile, AI automation and digital assets.",
+    "Selected website projects from the Mercy Joy Digital portfolio, including AR Homes, Alfred Health and Rush University System for Health.",
   path: "/portfolio",
 });
 
@@ -15,7 +15,7 @@ export default function PortfolioPage() {
     <>
       <PageHero
         title="Selected work, thoughtfully executed."
-        intro="Browse by service. Projects marked “Concept” show the kind of work we deliver while client case studies are being prepared."
+        intro="Live websites from our portfolio. Filter by industry, open a project for details, or visit the site directly."
       />
       <section className="bg-white pb-28 pt-6 md:pb-40">
         <div className="container">
