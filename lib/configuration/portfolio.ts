@@ -28,6 +28,18 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "m-scott-construction",
+    title: "M Scott Construction",
+    url: "https://mscottconstruction.com/",
+    industry: "Construction",
+    location: "Katy, Texas, United States",
+    about:
+      "M Scott Construction is a family-owned commercial construction contractor in Texas, delivering new construction, renovations, expansions, pre-construction and construction management for K-12 schools, assisted living facilities and retail clients.",
+    role: "Website design",
+    services: ["Website Design & Development"],
+    highlights: ["Browse completed construction projects", "Explore services and the company's process", "Contact the team to start a project"],
+  },
+  {
     slug: "ar-homes",
     image: "/images/portfolio/ar-homes.jpg",
     title: "AR Homes",
