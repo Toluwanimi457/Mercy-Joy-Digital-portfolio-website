@@ -99,12 +99,17 @@ export function activeSocialLinks() {
 
 /* ──────────────────────────────────────────────────────────────
  *  TESTIMONIALS
- *  Add only genuine, authorised testimonials. Set `authorised`
- *  fields to control whether names / companies display.
- *  While the list is empty, the site shows clearly labelled
- *  placeholder slots — never fabricated reviews.
+ *  `testimonials` — GENUINE client testimonials only, published with
+ *  the client's permission. Add `clientName` / `company` / `photo`
+ *  only when the client has agreed to be named.
+ *
+ *  `exampleTestimonials` — example copy (from the supplied testimonial
+ *  document, where every entry is marked "Sample profile / Illustrative").
+ *  Shown ONLY while `testimonials` is empty, always labelled as examples,
+ *  and never with names, companies, photos or ratings.
  * ────────────────────────────────────────────────────────────── */
 export type Testimonial = {
+  heading?: string; // short headline above the quote
   quote: string;
   clientName?: string; // only with permission
   company?: string; // only with permission
@@ -114,11 +119,83 @@ export type Testimonial = {
 };
 
 export const testimonials: Testimonial[] = [
-  // Example shape — uncomment and replace with a real, approved testimonial:
+  // Add real, approved testimonials here. Example shape:
   // {
+  //   heading: "Clean, modern and easy to navigate.",
   //   quote: "…",
-  //   clientName: "…",
-  //   company: "…",
+  //   clientName: "…",          // only with permission
+  //   company: "…",             // only with permission
+  //   role: "…",
   //   projectCategory: "Website Design & Development",
   // },
 ];
+
+export const exampleTestimonials: Testimonial[] = [
+  {
+    heading: "Professional, thoughtful and attentive to detail.",
+    quote:
+      "I appreciated the focus on understanding what my business needed rather than simply offering a generic solution. The overall experience felt professional, organized and well considered.",
+    projectCategory: "Overall Experience",
+  },
+  {
+    heading: "Clean, modern and easy to navigate.",
+    quote:
+      "The website design was impressive. Everything felt well organized, visually appealing and thoughtfully arranged to give my business a more professional online presence.",
+    projectCategory: "Website Design & Development",
+  },
+  {
+    heading: "A clear and structured optimization approach.",
+    quote:
+      "I appreciated how the SEO process was explained and organized. The attention to website performance, content and search visibility made the service particularly valuable.",
+    projectCategory: "Search Engine Optimization",
+  },
+  {
+    heading: "A more professional business presence online.",
+    quote:
+      "The support with my Google Business Profile made it easier to organize my business information and present my services professionally. Everything was handled with attention to detail.",
+    projectCategory: "Google Business Profile",
+  },
+  {
+    heading: "Smarter systems. Less repetitive work.",
+    quote:
+      "I wanted a better way to manage customer enquiries and everyday business tasks. The automation approach showed me how technology could make my processes more organized and efficient.",
+    projectCategory: "AI Integration & Automation",
+  },
+  {
+    heading: "The right visuals make a difference.",
+    quote:
+      "Finding suitable visuals for my business was much easier with the support provided. The suggested images and videos aligned with the professional look I wanted for my brand.",
+    projectCategory: "Stock Images & Video",
+  },
+  {
+    heading: "A website that communicates with confidence.",
+    quote:
+      "What stood out was the attention given to the overall presentation. The design felt professional, the content was easy to follow and the website reflected the direction I wanted for my business.",
+    projectCategory: "Website Design & Brand Presentation",
+  },
+  {
+    heading: "A thoughtful approach to online visibility.",
+    quote:
+      "I appreciated the structured approach to identifying website improvements and optimization opportunities. Everything was communicated clearly, making the process easier to understand.",
+    projectCategory: "SEO & Digital Visibility",
+  },
+  {
+    heading: "Technology that makes business easier.",
+    quote:
+      "The automation solutions introduced a more organized way to approach everyday tasks. I particularly liked the focus on connecting different systems and reducing unnecessary manual work.",
+    projectCategory: "Business Automation",
+  },
+  {
+    heading: "One partner. Multiple digital solutions.",
+    quote:
+      "Having access to different digital services through one provider makes the process much more convenient. I appreciated the combination of creativity, technical understanding and attention to business needs.",
+    projectCategory: "Multiple Digital Services",
+  },
+];
+
+/** What the site shows: genuine testimonials if any exist, otherwise labelled examples. */
+export function displayedTestimonials(): { items: Testimonial[]; areExamples: boolean } {
+  return testimonials.length > 0
+    ? { items: testimonials, areExamples: false }
+    : { items: exampleTestimonials, areExamples: true };
+}

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import { siteConfig, testimonials } from "@/lib/configuration/site";
+import { displayedTestimonials, siteConfig } from "@/lib/configuration/site";
 import { services } from "@/lib/configuration/services";
 import { projects } from "@/lib/configuration/portfolio";
 import { pageMetadata } from "@/lib/configuration/seo";
@@ -9,8 +9,7 @@ import { Photo } from "@/components/shared/Photo";
 import { photos } from "@/lib/configuration/images";
 import { ServiceVisual } from "@/components/services/ServiceVisual";
 import { ProjectVisual } from "@/components/portfolio/ProjectVisual";
-import { TestimonialPlaceholders } from "@/components/testimonials/TestimonialPlaceholders";
-import { TestimonialShowcase } from "@/components/testimonials/TestimonialShowcase";
+import { ExampleNotice, TestimonialGrid } from "@/components/testimonials/TestimonialGrid";
 import { CtaBand } from "@/components/shared/CtaBand";
 
 export const metadata = {
@@ -42,6 +41,7 @@ const process = [
 ];
 
 export default function HomePage() {
+  const testimonialData = displayedTestimonials();
   return (
     <>
       {/* ───────────── HERO ───────────── */}
@@ -278,24 +278,22 @@ export default function HomePage() {
       {/* ───────────── TESTIMONIALS PREVIEW ───────────── */}
       <section className="bg-rose-light/50 py-24 md:py-32" aria-labelledby="testimonials-heading">
         <div className="container">
-          <Reveal>
-            <p className="eyebrow text-burgundy">Client words</p>
-            <h2 id="testimonials-heading" className="mt-6 max-w-3xl text-display-md text-burgundy">
-              Words From the People We Work With.
-            </h2>
-          </Reveal>
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <Reveal>
+              <p className="eyebrow text-burgundy">Client experiences</p>
+              <h2 id="testimonials-heading" className="mt-6 max-w-3xl text-display-md text-burgundy">
+                Words That Reflect Our Work.
+              </h2>
+            </Reveal>
+            <Reveal delay={100}>
+              <Link href="/testimonials" className="btn-outline">
+                View all <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Reveal>
+          </div>
           <div className="mt-14">
-            {testimonials.length > 0 ? (
-              <TestimonialShowcase items={testimonials} />
-            ) : (
-              <>
-                <p className="mb-10 max-w-2xl text-charcoal/65">
-                  Client feedback will be shared here as projects are completed — only genuine, approved testimonials
-                  will ever appear on this site.
-                </p>
-                <TestimonialPlaceholders compact />
-              </>
-            )}
+            {testimonialData.areExamples && <ExampleNotice className="mb-10" />}
+            <TestimonialGrid items={testimonialData.items} areExamples={testimonialData.areExamples} limit={5} />
           </div>
         </div>
       </section>
