@@ -29,6 +29,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "ar-homes",
+    image: "/images/portfolio/ar-homes.jpg",
     title: "AR Homes",
     url: "https://www.arhomes.com/",
     industry: "Real estate & home building",
@@ -41,18 +42,20 @@ export const projects: Project[] = [
   },
   {
     slug: "alfred-health",
+    image: "/images/portfolio/alfred-health.jpg",
     title: "Alfred Health",
     url: "https://www.alfredhealth.org.au/",
     industry: "Healthcare",
     location: "Victoria, Australia",
     about:
-      "Alfred Health is a major public health service in Victoria, Australia, with campuses including The Alfred in Melbourne, Caulfield and Sandringham. The website serves patients, families, health professionals and job seekers.",
+      "Alfred Health, now presented as Bayside Health | Alfred, is a major health service in Victoria, Australia, with campuses including The Alfred in Melbourne, Caulfield and Sandringham. The website serves patients, families, health professionals and job seekers.",
     role: "",
     services: [],
     highlights: ["Hospital and service information", "Research and careers", "Donations"],
   },
   {
     slug: "rush",
+    image: "/images/portfolio/rush.jpg",
     title: "Rush University System for Health",
     url: "https://www.rush.edu/",
     industry: "Healthcare",

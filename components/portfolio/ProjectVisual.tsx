@@ -20,7 +20,7 @@ export function ProjectVisual({ project, width = 1280 }: { project: Project; wid
         <span className="h-2.5 w-2.5 rounded-full bg-charcoal/15" />
         <span className="ml-3 truncate text-xs text-charcoal/55">{projectHost(project)}</span>
       </div>
-      <div className="relative aspect-[16/10] bg-ivory">
+      <div className="relative aspect-[2/1] bg-ivory">
         {failed ? (
           <div className="flex h-full flex-col items-center justify-center gap-2 bg-band p-8 text-center text-white">
             <span className="font-serif text-4xl">{project.title}</span>
