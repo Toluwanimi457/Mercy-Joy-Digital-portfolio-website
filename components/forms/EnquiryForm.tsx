@@ -11,7 +11,8 @@ type Status = "idle" | "sending" | "success" | "error";
 
 export function EnquiryForm() {
   const params = useSearchParams();
-  const preset = services.find((s) => s.slug === params.get("service"))?.formValue ?? "";
+  const preset =
+    params.get("service") === "multiple" ? "Multiple Services" : (services.find((s) => s.slug === params.get("service"))?.formValue ?? "");
   const platform = params.get("platform");
   const collection = params.get("collection");
   const asset = params.get("asset");

@@ -10,6 +10,7 @@ import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Cursor } from "@/components/motion/Cursor";
+import { CookieNotice } from "@/components/shared/CookieNotice";
 
 // Headings: Nunito. (The "serif" variable name is kept so existing
 // `font-serif` heading classes pick up Nunito without renaming.)
@@ -86,6 +87,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Footer />
         <WhatsAppButton />
         <Chatbot />
+        <CookieNotice />
       </body>
     </html>
   );

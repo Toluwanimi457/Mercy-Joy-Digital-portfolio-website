@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { Play } from "lucide-react";
 import { siteConfig } from "@/lib/configuration/site";
 
 /**
@@ -26,7 +28,7 @@ export function FounderNote() {
         </div>
       </div>
       <div className="lg:col-span-6 lg:col-start-7">
-        <h2 className="text-display-md text-charcoal">A note from {siteConfig.founder}</h2>
+        <h2 className="text-display-md text-charcoal">Hi, I&apos;m {siteConfig.founder}.</h2>
         <div className="mt-8 space-y-5 font-serif text-[1.45rem] leading-[1.55] text-charcoal/85">
           <p>
             Mercy Joy Digital exists to give businesses one thoughtful partner for their website, their visibility
@@ -40,6 +42,17 @@ export function FounderNote() {
         </div>
         <p className="mt-10 font-serif text-3xl italic text-burgundy">{siteConfig.founder}</p>
         <p className="mt-1 text-sm text-charcoal/60">Founder, {siteConfig.name}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          {siteConfig.founderVideoUrl && (
+            <a href={siteConfig.founderVideoUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
+              <Play className="h-4 w-4" aria-hidden="true" />
+              Watch my intro{siteConfig.founderVideoLength ? ` (${siteConfig.founderVideoLength})` : ""}
+            </a>
+          )}
+          <Link href="/about" className="btn-ghost">
+            More about us
+          </Link>
+        </div>
       </div>
     </div>
   );

@@ -56,6 +56,7 @@ export const siteConfig = {
     { label: "Facebook", href: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK || "" },
     { label: "X", href: process.env.NEXT_PUBLIC_SOCIAL_X || "" },
     { label: "Fiverr", href: process.env.NEXT_PUBLIC_SOCIAL_FIVERR || "" },
+    { label: "Upwork", href: process.env.NEXT_PUBLIC_SOCIAL_UPWORK || "" },
   ],
 
   nav: [
@@ -75,6 +76,46 @@ export const siteConfig = {
 
   /** Date shown on the legal pages. Update when the documents change. */
   legalLastUpdated: "[Insert date of final approval]",
+
+  /** Short founder intro video (YouTube/Vimeo/MP4 link). "" hides the button. */
+  founderVideoUrl: "",
+  /** Optional label for the video length, e.g. "1:30". */
+  founderVideoLength: "",
+
+  /**
+   * PROMO BANNER (homepage). Set enabled: true and fill in real offer text.
+   * Never advertise an offer you aren't honouring.
+   */
+  promo: {
+    enabled: false,
+    text: "", // e.g. "New Year offer: 30% off website design until 31 January."
+    cta: "", // e.g. "Claim my discount"
+    href: "/contact?service=website-design-development",
+  },
+
+  /** Links shown under the testimonials. Google reviews only shows when set. */
+  reviews: {
+    allReviewsHref: "/testimonials",
+    googleReviewsUrl: process.env.NEXT_PUBLIC_GOOGLE_REVIEWS_URL || "",
+  },
+
+  /**
+   * AREAS SERVED (homepage). Remove the section by setting `show: false`.
+   * `flag` is an ISO country code for flagcdn.com; leave "" for regions.
+   */
+  areasServed: {
+    show: true,
+    items: [
+      { name: "United States", flag: "us" },
+      { name: "United Kingdom", flag: "gb" },
+      { name: "Canada", flag: "ca" },
+      { name: "Australia", flag: "au" },
+      { name: "Nigeria", flag: "ng" },
+      { name: "Europe", flag: "eu" },
+      { name: "Middle East", flag: "" },
+      { name: "Worldwide", flag: "" },
+    ],
+  },
 
   chatbot: {
     welcome:

@@ -36,6 +36,7 @@ export function Hero() {
       <div aria-hidden="true" className="pointer-events-none absolute -right-20 top-1/3 h-[460px] w-[460px] rounded-full bg-[#7c4dff] opacity-[0.14] blur-[120px]" />
       <div className="container relative grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7 lg:pt-8">
+          <p className="kicker mb-6 animate-fade-up">Digital solutions for businesses worldwide</p>
           <h1 className="text-display-xl text-charcoal">
             {lines.map((l, i) => (
               <span key={l} className="line-mask">
@@ -49,12 +50,12 @@ export function Hero() {
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-4 animate-fade-up [animation-delay:620ms]">
             <Magnetic>
-              <Link href="/contact" className="btn-primary !px-8 !py-4">
-                Start a project
+              <Link href="/services" className="btn-primary !px-8 !py-4">
+                Explore Our Services
               </Link>
             </Magnetic>
-            <Link href="/services" className="btn-ghost !px-8 !py-4">
-              Explore services
+            <Link href="/portfolio" className="btn-ghost !px-8 !py-4">
+              View Our Portfolio
             </Link>
           </div>
 

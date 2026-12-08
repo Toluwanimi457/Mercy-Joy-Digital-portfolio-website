@@ -5,6 +5,7 @@ import { activeSocialLinks, siteConfig, whatsappLink } from "@/lib/configuration
 import { services } from "@/lib/configuration/services";
 import { Logo } from "@/components/shared/Logo";
 import { FooterEnquiryForm } from "@/components/forms/FooterEnquiryForm";
+import { CookieSettingsLink } from "@/components/shared/CookieNotice";
 
 export function Footer() {
   const wa = whatsappLink();
@@ -65,7 +66,7 @@ export function Footer() {
         </FooterCol>
 
         {hasDirectContact && (
-          <FooterCol title="Get in touch" className="lg:col-span-3">
+          <FooterCol title="Contact & platforms" className="lg:col-span-3">
             {email && (
               <li>
                 <a href={`mailto:${email}`} className="inline-flex items-center gap-2 hover:text-burgundy">
@@ -106,6 +107,9 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <CookieSettingsLink className="link-line hover:text-burgundy" />
+            </li>
           </ul>
         </div>
       </div>
